@@ -3,638 +3,1046 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>إدارة الأقسام الرئيسية والفرعية</title>
+  <title>لوحة إدارة انجز • ENGZ ADMIN</title>
   <style>
-    * {
-      box-sizing: border-box;
-      font-family: Tahoma, Arial, sans-serif;
-    }
-
+    * { box-sizing: border-box; }
     body {
       margin: 0;
-      padding: 16px;
-      background: linear-gradient(135deg, #2b1d6e, #4a2e9b);
-      color: #222;
+      font-family: Tahoma, Arial, sans-serif;
+      background: radial-gradient(circle at 15% 15%, rgba(236, 72, 153, 0.25), transparent 45%),
+                  radial-gradient(circle at 85% 20%, rgba(56, 189, 248, 0.25), transparent 45%),
+                  linear-gradient(135deg, #090d16 0%, #2e1065 48%, #0c4a6e 100%);
+      color: #0f172a;
+      min-height: 100vh;
+      line-height: 1.65;
     }
-
-    .container {
-      max-width: 520px;
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .wrap {
+      max-width: 1200px;
       margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
+      padding: 16px 14px 70px;
     }
-
-    .card {
-      background: #f5f5f7;
-      border-radius: 14px;
-      padding: 16px;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
-    }
-
-    .card-title {
-      margin: 0 0 14px;
-      font-size: 17px;
-      font-weight: bold;
-      color: #1f1f2e;
+    .top-header {
+      background: linear-gradient(120deg, #0f172a 0%, #7e22ce 45%, #db2777 80%, #0284c7 100%);
+      color: #ffffff;
+      border-radius: 22px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+      border: 1px solid rgba(253, 224, 71, 0.35);
     }
-
-    .field {
-      margin-bottom: 12px;
+    .panel {
+      background: linear-gradient(180deg, #ffffff 0%, #fdf4ff 100%);
+      border-radius: 22px;
+      padding: 20px 18px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.32);
+      border: 1px solid rgba(168, 85, 247, 0.22);
+      animation: fadeSlide 0.22s ease-out;
     }
-
-    label {
-      display: block;
-      margin-bottom: 6px;
-      font-size: 13px;
+    .notice {
+      display: none;
+      padding: 12px 14px;
+      border-radius: 12px;
+      margin-bottom: 14px;
       font-weight: bold;
-      color: #333;
-    }
-
-    input[type="text"],
-    input[type="file"],
-    select {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid #d0d0d8;
-      border-radius: 8px;
-      background: #fff;
       font-size: 14px;
-      color: #222;
+      background: linear-gradient(135deg, #e0f2fe, #ede9fe);
+      color: #1e1b4b;
+      border: 1px solid #93c5fd;
     }
-
-    .btn {
-      width: 100%;
-      padding: 11px 14px;
-      border: none;
-      border-radius: 8px;
-      font-size: 14px;
-      font-weight: bold;
-      cursor: pointer;
+    .notice.error { background: #fef2f2; color: #991b1b; border-color: #fca5a5; }
+    .notice.success { background: #ecfdf5; color: #065f46; border-color: #6ee7b7; }
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    @media (min-width: 680px) {
+      .stats-strip { grid-template-columns: repeat(5, 1fr); }
+    }
+    .stat-box {
+      background: linear-gradient(145deg, #0f172a, #3b0764);
       color: #fff;
-      transition: opacity 0.2s ease;
-    }
-
-    .btn:hover {
-      opacity: 0.92;
-    }
-
-    .btn-green {
-      background: #198754;
-    }
-
-    .btn-blue {
-      background: #0d6efd;
-    }
-
-    .btn-small {
-      width: auto;
-      padding: 6px 10px;
-      font-size: 12px;
-      border-radius: 6px;
-    }
-
-    .btn-edit {
-      background: #f59e0b;
-      color: #111;
-    }
-
-    .btn-delete {
-      background: #dc3545;
-    }
-
-    .btn-secondary {
-      background: #6c757d;
-    }
-
-    .toggle-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: #eae8f5;
-      padding: 10px 12px;
-      border-radius: 10px;
-      margin-bottom: 12px;
-      font-size: 13px;
-    }
-
-    .main-cat-item {
-      background: #fff;
-      border: 1px solid #e2e2ea;
-      border-radius: 10px;
+      border-radius: 16px;
       padding: 12px;
-      margin-bottom: 12px;
+      text-align: center;
+      border: 1px solid rgba(253, 224, 71, 0.35);
     }
-
-    .main-cat-header {
+    .stat-box .v { font-size: 18px; font-weight: bold; color: #fde047; }
+    .stat-box .l { font-size: 12px; color: #e9d5ff; }
+    .tabs-bar {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
       gap: 8px;
       flex-wrap: wrap;
-      margin-bottom: 8px;
+      margin-bottom: 16px;
     }
-
-    .main-cat-name {
-      font-weight: bold;
-      font-size: 15px;
-      color: #2b1d6e;
-    }
-
-    .actions {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .sub-list {
-      margin: 8px 0 0;
-      padding-right: 18px;
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 14px;
       font-size: 13px;
-      color: #444;
+      font-weight: bold;
+      transition: transform 0.12s ease, filter 0.14s ease;
     }
+    button:hover:not(:disabled) { transform: translateY(-1px); filter: brightness(1.04); }
+    button:active:not(:disabled) { transform: scale(0.95); }
+    .btn-primary { background: linear-gradient(135deg, #9333ea, #ec4899); color: #fff; }
+    .btn-blue { background: linear-gradient(135deg, #06b6d4, #2563eb); color: #fff; }
+    .btn-success { background: linear-gradient(135deg, #10b981, #059669); color: #fff; }
+    .btn-amber { background: linear-gradient(135deg, #f59e0b, #f43f5e); color: #fff; }
+    .btn-danger { background: linear-gradient(135deg, #ef4444, #be123c); color: #fff; }
+    .btn-dark { background: linear-gradient(135deg, #0f172a, #312e81); color: #fff; }
+    .btn-soft { background: linear-gradient(135deg, #f1f5f9, #e2e8f0); color: #0f172a; border: 1px solid #cbd5e1; }
 
-    .sub-item {
-      margin-bottom: 8px;
-      padding-bottom: 6px;
-      border-bottom: 1px dashed #e5e5ec;
+    .box {
+      background: linear-gradient(145deg, #ffffff, #f8fafc);
+      border: 1.5px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
     }
-
-    .sub-item:last-child {
-      border-bottom: none;
-      margin-bottom: 0;
-      padding-bottom: 0;
+    .box.done-box {
+      background: linear-gradient(145deg, #f0fdf4, #dcfce7);
+      border-color: #34d399;
     }
-
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 780px) {
+      .grid-2 { grid-template-columns: 1fr 1fr; }
+    }
+    .form-group { margin-bottom: 10px; }
+    label { display: block; font-size: 13px; font-weight: bold; margin-bottom: 4px; color: #1e1b4b; }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      font-size: 13px;
+      font-family: inherit;
+      background: #fff;
+    }
+    textarea { min-height: 76px; resize: vertical; }
+    .thumb-sm {
+      max-width: 220px;
+      max-height: 170px;
+      border-radius: 10px;
+      margin-top: 8px;
+      border: 1px solid #cbd5e1;
+      object-fit: contain;
+      background: #0f172a;
+    }
     .badge {
       display: inline-block;
-      background: #eef2ff;
-      color: #3730a3;
-      padding: 2px 8px;
-      border-radius: 6px;
+      padding: 3px 9px;
+      border-radius: 999px;
       font-size: 11px;
-      margin-top: 4px;
+      font-weight: bold;
+      background: #ede9fe;
+      color: #4c1d95;
+      margin: 2px;
     }
-
-    .thumb {
-      width: 44px;
-      height: 44px;
-      object-fit: cover;
-      border-radius: 8px;
-      border: 1px solid #ddd;
-      vertical-align: middle;
-      margin-left: 8px;
+    .net-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: bold;
+      margin-right: 6px;
     }
-
-    .empty-msg {
-      color: #666;
-      font-size: 13px;
-      text-align: center;
-      padding: 10px 0;
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 18px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #1f1f2e;
-      color: #fff;
-      padding: 10px 16px;
-      border-radius: 8px;
-      font-size: 13px;
-      z-index: 999;
-      display: none;
-    }
+    .net-online { background: #dcfce7; color: #166534; }
+    .net-offline { background: #fee2e2; color: #991b1b; }
   </style>
 </head>
 <body>
-  <div class="container">
-    <!-- بطاقة إضافة / تعديل قسم رئيسي (مفعّلة دائماً حتى لو كان وضع الإضافة مقفلاً مسبقاً) -->
-    <div class="card">
-      <div class="card-title">
-        <span id="mainFormTitle">➕ إضافة قسم رئيسي</span>
+  <div class="wrap">
+    <div class="top-header">
+      <div>
+        <strong style="font-size:19px; color:#fde047;">لوحة إدارة انجز • ENGZ ADMIN</strong>
+        <span id="admin-net-badge" class="net-badge net-online">متصل بالإنترنت</span>
+        <div style="font-size:12px;">إدارة الطلبات، التحديات، الأقسام، والطلبات المكتملة</div>
       </div>
-
-      <div class="toggle-bar">
-        <span>حالة إضافة الأقسام الرئيسية:</span>
-        <button type="button" id="toggleLockBtn" class="btn btn-small btn-secondary">
-          إجبار التفعيل: مفعّل
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="btn-danger" onclick="deleteCompletedOrdersFromAdmin()">
+          🗑️ حذف الطلبات المكتملة
         </button>
       </div>
+    </div>
 
-      <form id="mainCatForm">
-        <div class="field">
-          <label for="mainCatName">اسم القسم الرئيسي</label>
-          <input type="text" id="mainCatName" placeholder="مثال: حلواني، مشويات، بيتزا" required />
-        </div>
+    <div id="admin-notice" class="notice"></div>
+    <div id="admin-stats" class="stats-strip"></div>
 
-        <div class="field">
-          <label for="mainCatImage">صورة القسم الرئيسي (اختياري)</label>
-          <input type="file" id="mainCatImage" accept="image/*" />
-        </div>
+    <div class="panel">
+      <div class="tabs-bar">
+        <button type="button" class="btn-primary" onclick="showAdminTab('orders')">طلبات العملاء</button>
+        <button type="button" class="btn-blue" onclick="showAdminTab('registrations')">طلبات التسجيل والمستخدمين</button>
+        <button type="button" class="btn-success" onclick="showAdminTab('catalog')">الأقسام والمنتجات والعروض</button>
+        <button type="button" class="btn-amber" onclick="showAdminTab('challenges')">التحديات والمكافآت</button>
+        <button type="button" class="btn-dark" onclick="showAdminTab('cashAndInbox')">أرقام الكاش والهدايا والرسائل</button>
+        <button type="button" class="btn-soft" onclick="showAdminTab('reports')">الإحالات والنشاط والسجلات</button>
+      </div>
 
-        <div class="actions">
-          <button type="submit" id="saveMainCatBtn" class="btn btn-green">حفظ القسم</button>
-          <button type="button" id="cancelMainEditBtn" class="btn btn-secondary" style="display: none;">
-            إلغاء التعديل
+      <!-- تبويب الطلبات -->
+      <div id="admin-tab-orders">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+          <h3 style="margin:0; color:#3b0764;">طلبات العملاء والطلبات المخصصة</h3>
+          <button type="button" class="btn-danger" onclick="deleteCompletedOrdersFromAdmin()">
+            🗑️ حذف الطلبات المكتملة
           </button>
         </div>
-      </form>
-    </div>
+        <div id="admin-orders-list"></div>
+      </div>
 
-    <!-- بطاقة إضافة قسم فرعي + الأنواع والأحجام -->
-    <div class="card">
-      <h2 class="card-title">➕ إضافة قسم فرعي + الأنواع والأحجام</h2>
+      <!-- تبويب التسجيل والمستخدمين -->
+      <div id="admin-tab-registrations" style="display:none;">
+        <h3 style="margin-top:0; color:#3b0764;">طلبات تسجيل العملاء والمتسابقين</h3>
+        <div id="admin-reg-requests-list"></div>
+        <h3 style="color:#3b0764;">المستخدمون والمحظورون</h3>
+        <div id="admin-users-list"></div>
+      </div>
 
-      <form id="subCatForm">
-        <div class="field">
-          <label for="parentMainSelect">القسم الرئيسي التابع له</label>
-          <select id="parentMainSelect" required></select>
+      <!-- تبويب الأقسام والمنتجات والعروض -->
+      <div id="admin-tab-catalog" style="display:none;">
+        <div class="grid-2">
+          <div class="box">
+            <h4 style="margin-top:0;">إضافة قسم رئيسي</h4>
+            <div class="form-group">
+              <label>اسم القسم</label>
+              <input type="text" id="new-dept-name" placeholder="مثال: صيدلية" />
+            </div>
+            <div class="form-group">
+              <label>صورة القسم (اختياري)</label>
+              <input type="file" id="new-dept-img" accept="image/*" />
+            </div>
+            <button type="button" class="btn-success" onclick="addMainDepartment()">إضافة القسم</button>
+          </div>
+
+          <div class="box">
+            <h4 style="margin-top:0;">إضافة قسم فرعي (مع الأنواع والأحجام)</h4>
+            <div class="form-group">
+              <label>القسم الرئيسي</label>
+              <select id="sub-dept-parent"></select>
+            </div>
+            <div class="form-group">
+              <label>اسم القسم الفرعي</label>
+              <input type="text" id="sub-dept-name" placeholder="مثال: مشويات" />
+            </div>
+            <div class="form-group">
+              <label>صورة القسم الفرعي (اختياري)</label>
+              <input type="file" id="sub-dept-img" accept="image/*" />
+            </div>
+            <div class="form-group">
+              <label>الأنواع المتاحة (مفصولة بفاصلة)</label>
+              <input type="text" id="sub-dept-types" placeholder="مثال: عادي, حار, مدخن" />
+            </div>
+            <div class="form-group">
+              <label>الأحجام المتاحة (مفصولة بفاصلة)</label>
+              <input type="text" id="sub-dept-sizes" placeholder="مثال: صغير, وسط, كبير" />
+            </div>
+            <button type="button" class="btn-blue" onclick="addSubDepartment()">إضافة القسم الفرعي</button>
+          </div>
         </div>
 
-        <div class="field">
-          <label for="subCatName">اسم القسم الفرعي</label>
-          <input type="text" id="subCatName" placeholder="مثال: تورت، شرقي، فطائر" required />
+        <div class="box">
+          <h4 style="margin-top:0;">إضافة منتج أو عرض</h4>
+          <div class="grid-2">
+            <div class="form-group">
+              <label>القسم</label>
+              <select id="prod-dept" onchange="refreshProdSubDeptSelect()"></select>
+            </div>
+            <div class="form-group">
+              <label>القسم الفرعي</label>
+              <select id="prod-subdept"></select>
+            </div>
+            <div class="form-group">
+              <label>اسم المنتج / العرض</label>
+              <input type="text" id="prod-title" placeholder="اكتب اسم الصنف..." />
+            </div>
+            <div class="form-group">
+              <label>السعر (جنيه)</label>
+              <input type="number" id="prod-price" placeholder="0" min="0" />
+            </div>
+            <div class="form-group">
+              <label>أنواع إضافية للصنف (مفصولة بفاصلة)</label>
+              <input type="text" id="prod-types" placeholder="اختياري" />
+            </div>
+            <div class="form-group">
+              <label>أحجام إضافية للصنف (مفصولة بفاصلة)</label>
+              <input type="text" id="prod-sizes" placeholder="اختياري" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>صورة المنتج / العرض</label>
+            <input type="file" id="prod-img" accept="image/*" />
+          </div>
+          <div class="form-group">
+            <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+              <input type="checkbox" id="prod-is-offer" style="width:auto;" />
+              <span>تمييز كعرض خاص</span>
+            </label>
+          </div>
+          <button type="button" class="btn-primary" onclick="addProductItem()">حفظ المنتج / العرض</button>
         </div>
 
-        <div class="field">
-          <label for="subCatTypes">الأنواع (افصل بينها بفاصلة ,)</label>
-          <input type="text" id="subCatTypes" placeholder="مثال: مارجريتا، فراخ، لحوم" />
+        <div id="admin-products-preview"></div>
+      </div>
+
+      <!-- تبويب التحديات -->
+      <div id="admin-tab-challenges" style="display:none;">
+        <div class="box">
+          <h4 style="margin-top:0;">إضافة تحدٍ / مهمة جديدة للمتسابقين</h4>
+          <div class="form-group">
+            <label>عنوان التحدي</label>
+            <input type="text" id="chal-title" placeholder="مثال: توصيل طلب سريع" />
+          </div>
+          <div class="form-group">
+            <label>تفاصيل المهمة</label>
+            <textarea id="chal-details" placeholder="اكتب تفاصيل المهمة..."></textarea>
+          </div>
+          <div class="form-group">
+            <label>المكافأة (جنيه)</label>
+            <input type="number" id="chal-reward" placeholder="0" min="0" />
+          </div>
+          <div class="form-group">
+            <label>صورة التحدي (اختياري)</label>
+            <input type="file" id="chal-img" accept="image/*" />
+          </div>
+          <button type="button" class="btn-success" onclick="addChallengeItem()">إضافة التحدي</button>
         </div>
+        <div id="admin-challenges-list"></div>
+      </div>
 
-        <div class="field">
-          <label for="subCatSizes">الأحجام المتاحة (افصل بينها بفاصلة ,)</label>
-          <input type="text" id="subCatSizes" placeholder="مثال: صغير، وسط، كبير" />
+      <!-- تبويب أرقام الكاش والهدايا والرسائل -->
+      <div id="admin-tab-cashAndInbox" style="display:none;">
+        <div class="grid-2">
+          <div class="box">
+            <h4 style="margin-top:0;">أرقام الكاش (حتى 5 أرقام)</h4>
+            <div class="form-group">
+              <label>أضف رقم كاش (11 رقماً)</label>
+              <input type="tel" id="cash-phone-input" placeholder="01xxxxxxxxx" maxlength="11" />
+            </div>
+            <button type="button" class="btn-blue" onclick="addCashPhone()">إضافة الرقم</button>
+            <div id="admin-cash-phones-list" style="margin-top:10px;"></div>
+          </div>
+
+          <div class="box">
+            <h4 style="margin-top:0;">إرسال هدية أو رسالة لمستخدم</h4>
+            <div class="form-group">
+              <label>اسم المستخدم المستهدف (اتركه فارغاً للجميع)</label>
+              <input type="text" id="msg-target-name" placeholder="اسم المستخدم..." />
+            </div>
+            <div class="form-group">
+              <label>العنوان / النص</label>
+              <input type="text" id="msg-text" placeholder="اكتب الهدية أو الرسالة..." />
+            </div>
+            <div class="form-group">
+              <label>صورة مرفقة (اختياري)</label>
+              <input type="file" id="msg-img" accept="image/*" />
+            </div>
+            <button type="button" class="btn-primary" onclick="sendAdminMessageOrGift()">إرسال</button>
+          </div>
         </div>
+      </div>
 
-        <div class="field">
-          <label for="subCatImage">صورة القسم الفرعي (اختياري)</label>
-          <input type="file" id="subCatImage" accept="image/*" />
+      <!-- تبويب الإحالات والنشاط والسجلات -->
+      <div id="admin-tab-reports" style="display:none;">
+        <div class="grid-2">
+          <div class="box">
+            <h4 style="margin-top:0;">إحصائيات المتسابقين والإحالات</h4>
+            <div id="admin-challengers-stats-list"></div>
+            <hr style="border:none; border-top:1px solid #e2e8f0; margin:12px 0;" />
+            <div id="admin-referrals-list"></div>
+          </div>
+
+          <div class="box">
+            <h4 style="margin-top:0;">سجل طلبات المستخدمين والمتسابقين</h4>
+            <div id="admin-histories-list"></div>
+          </div>
         </div>
-
-        <button type="submit" class="btn btn-blue">حفظ القسم الفرعي</button>
-      </form>
-    </div>
-
-    <!-- بطاقة عرض وتعديل وحذف الأقسام -->
-    <div class="card">
-      <h2 class="card-title">📂 الأقسام الرئيسية والفرعية الحالية (تعديل / حذف)</h2>
-      <div id="categoriesList"></div>
+      </div>
     </div>
   </div>
 
-  <div id="toast" class="toast"></div>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getDatabase,
+      ref,
+      get,
+      set,
+      push,
+      onValue,
+      update,
+      remove
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
-  <script>
-    const STORAGE_KEY = "menu_categories_data_v1";
-
-    // بيانات افتراضية تبدأ بالقسم "حلواني" كما في الشاشة
-    const defaultData = [
-      {
-        id: "main_halawani",
-        name: "حلواني",
-        image: "",
-        subCategories: []
-      }
+    const DEFAULT_DEPTS = [
+      "كتابة وتلخيص",
+      "مطعم",
+      "سوبرمركت",
+      "خضار وفاكهه",
+      "توصيل عملاء",
+      "توصيل اغراض",
+      "خدمات الشراء والبيع"
     ];
 
-    let categories = loadCategories();
-    let editingMainId = null;
-    let forceEnableMainAdd = true; // مفعّل بشكل افتراضي حتى لو كانت الإضافة غير مفعّلة سابقاً
+    const firebaseConfig = {
+      apiKey: "AIzaSyCVsWJJTPCrtgbBh-vTHnuzdAfwiO-iHtM",
+      authDomain: "engz-2567e.firebaseapp.com",
+      databaseURL: "https://engz-2567e-default-rtdb.firebaseio.com",
+      projectId: "engz-2567e",
+      storageBucket: "engz-2567e.firebasestorage.app",
+      messagingSenderId: "933265018725",
+      appId: "1:933265018725:web:279ba4bfb56489b895db8c",
+      measurementId: "G-RB49T4CWT3"
+    };
 
-    const mainCatForm = document.getElementById("mainCatForm");
-    const mainCatNameInput = document.getElementById("mainCatName");
-    const mainCatImageInput = document.getElementById("mainCatImage");
-    const saveMainCatBtn = document.getElementById("saveMainCatBtn");
-    const cancelMainEditBtn = document.getElementById("cancelMainEditBtn");
-    const mainFormTitle = document.getElementById("mainFormTitle");
-    const toggleLockBtn = document.getElementById("toggleLockBtn");
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
 
-    const subCatForm = document.getElementById("subCatForm");
-    const parentMainSelect = document.getElementById("parentMainSelect");
-    const subCatNameInput = document.getElementById("subCatName");
-    const subCatTypesInput = document.getElementById("subCatTypes");
-    const subCatSizesInput = document.getElementById("subCatSizes");
-    const subCatImageInput = document.getElementById("subCatImage");
+    const state = {
+      orders: {},
+      customDepartmentRequests: {},
+      users: {},
+      banned: {},
+      clientRegRequests: {},
+      challengerRegRequests: {},
+      departments: [],
+      departmentsMeta: {},
+      subDepartments: {},
+      products: {},
+      challenges: {},
+      cashPhones: [],
+      challengersStats: {},
+      userOrderHistory: {},
+      challengerHistory: {},
+      referrals: {}
+    };
 
-    const categoriesList = document.getElementById("categoriesList");
-    const toastEl = document.getElementById("toast");
+    function notifyAdmin(msg, type = "info") {
+      const el = document.getElementById("admin-notice");
+      if (!el) return;
+      el.style.display = "block";
+      el.className = "notice" + (type === "error" ? " error" : type === "success" ? " success" : "");
+      el.textContent = msg;
+    }
 
-    function loadCategories() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return structuredClone(defaultData);
-        const parsed = JSON.parse(raw);
-        return Array.isArray(parsed) && parsed.length ? parsed : structuredClone(defaultData);
-      } catch {
-        return structuredClone(defaultData);
+    function updateNetBadge() {
+      const el = document.getElementById("admin-net-badge");
+      if (!el) return;
+      el.textContent = navigator.onLine ? "متصل بالإنترنت" : "غير متصل بالإنترنت";
+      el.className = "net-badge " + (navigator.onLine ? "net-online" : "net-offline");
+    }
+
+    function requireOnline() {
+      updateNetBadge();
+      if (!navigator.onLine) {
+        notifyAdmin("لا يوجد اتصال بالإنترنت حالياً.", "error");
+        return false;
       }
+      return true;
     }
 
-    function saveCategories() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(categories));
+    window.addEventListener("online", () => {
+      updateNetBadge();
+      notifyAdmin("تم استعادة الاتصال بالإنترنت.", "success");
+    });
+    window.addEventListener("offline", updateNetBadge);
+    updateNetBadge();
+
+    function sKey(v) {
+      return String(v || "").trim().replace(/[.#$[\]/]/g, "_") || "item";
     }
 
-    function showToast(msg) {
-      toastEl.textContent = msg;
-      toastEl.style.display = "block";
-      clearTimeout(showToast._timer);
-      showToast._timer = setTimeout(() => {
-        toastEl.style.display = "none";
-      }, 2400);
+    function esc(v) {
+      return String(v ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
     }
 
-    function readFileAsDataURL(file) {
+    function parseList(str) {
+      return String(str || "")
+        .split(/[,،]/)
+        .map((x) => x.trim())
+        .filter(Boolean);
+    }
+
+    function isCompletedOrderAdmin(o) {
+      if (!o) return false;
+      return (
+        o.stage === "completed" ||
+        o.deliveryStatus === "completed" ||
+        o.orderCompleted === true ||
+        o.status === "تم التوصيل" ||
+        o.status === "تم التوصيل والاستلام" ||
+        o.status === "تم وصول الطلب" ||
+        o.status === "منتهي"
+      );
+    }
+
+    function readFileAsBase64(file) {
       return new Promise((resolve) => {
         if (!file) return resolve("");
         const reader = new FileReader();
-        reader.onload = () => resolve(reader.result || "");
+        reader.onload = (ev) => resolve(ev.target.result || "");
         reader.onerror = () => resolve("");
         reader.readAsDataURL(file);
       });
     }
 
-    function splitCommaList(value) {
-      return value
-        .split(/[,،]/)
-        .map((item) => item.trim())
-        .filter(Boolean);
-    }
-
-    function updateLockStateUI() {
-      mainCatNameInput.disabled = !forceEnableMainAdd && !editingMainId;
-      mainCatImageInput.disabled = !forceEnableMainAdd && !editingMainId;
-      saveMainCatBtn.disabled = !forceEnableMainAdd && !editingMainId;
-
-      if (forceEnableMainAdd) {
-        toggleLockBtn.textContent = "إجبار التفعيل: مفعّل";
-        toggleLockBtn.className = "btn btn-small btn-green";
-      } else {
-        toggleLockBtn.textContent = "إجبار التفعيل: متوقف";
-        toggleLockBtn.className = "btn btn-small btn-secondary";
-      }
-    }
-
-    toggleLockBtn.addEventListener("click", () => {
-      forceEnableMainAdd = !forceEnableMainAdd;
-      updateLockStateUI();
-      showToast(forceEnableMainAdd ? "تم تفعيل إضافة القسم الرئيسي" : "تم إيقاف إجبار التفعيل مؤقتاً");
-    });
-
-    function renderParentSelect() {
-      const previousVal = parentMainSelect.value;
-      parentMainSelect.innerHTML = "";
-
-      categories.forEach((cat) => {
-        const option = document.createElement("option");
-        option.value = cat.id;
-        option.textContent = cat.name;
-        parentMainSelect.appendChild(option);
+    window.showAdminTab = function (tab) {
+      ["orders", "registrations", "catalog", "challenges", "cashAndInbox", "reports"].forEach((t) => {
+        const el = document.getElementById(`admin-tab-${t}`);
+        if (el) el.style.display = t === tab ? "block" : "none";
       });
+      renderAdmin();
+    };
 
-      if (previousVal && categories.some((c) => c.id === previousVal)) {
-        parentMainSelect.value = previousVal;
+    window.deleteCompletedOrdersFromAdmin = async function () {
+      if (!requireOnline()) return;
+
+      const snap = await get(ref(db, "orders"));
+      const allOrders = snap.val() || {};
+      const completedEntries = Object.entries(allOrders).filter(([, ord]) => isCompletedOrderAdmin(ord));
+
+      if (!completedEntries.length) {
+        return notifyAdmin("لا توجد طلبات مكتملة لحذفها.", "info");
       }
-    }
 
-    function renderCategoriesList() {
-      categoriesList.innerHTML = "";
+      const ok = confirm(`هل أنت متأكد من حذف (${completedEntries.length}) طلب مكتمل من قائمة الطلبات؟`);
+      if (!ok) return;
 
-      if (!categories.length) {
-        categoriesList.innerHTML = '<div class="empty-msg">لا توجد أقسام حالياً.</div>';
-        return;
-      }
-
-      categories.forEach((cat) => {
-        const card = document.createElement("div");
-        card.className = "main-cat-item";
-
-        const header = document.createElement("div");
-        header.className = "main-cat-header";
-
-        const titleWrap = document.createElement("div");
-        if (cat.image) {
-          const img = document.createElement("img");
-          img.src = cat.image;
-          img.alt = cat.name;
-          img.className = "thumb";
-          titleWrap.appendChild(img);
-        }
-        const nameSpan = document.createElement("span");
-        nameSpan.className = "main-cat-name";
-        nameSpan.textContent = cat.name;
-        titleWrap.appendChild(nameSpan);
-
-        const actions = document.createElement("div");
-        actions.className = "actions";
-
-        const editBtn = document.createElement("button");
-        editBtn.type = "button";
-        editBtn.className = "btn btn-small btn-edit";
-        editBtn.textContent = "تعديل";
-        editBtn.addEventListener("click", () => startEditMainCategory(cat.id));
-
-        const delBtn = document.createElement("button");
-        delBtn.type = "button";
-        delBtn.className = "btn btn-small btn-delete";
-        delBtn.textContent = "حذف";
-        delBtn.addEventListener("click", () => deleteMainCategory(cat.id));
-
-        actions.appendChild(editBtn);
-        actions.appendChild(delBtn);
-
-        header.appendChild(titleWrap);
-        header.appendChild(actions);
-        card.appendChild(header);
-
-        if (cat.subCategories && cat.subCategories.length) {
-          const ul = document.createElement("ul");
-          ul.className = "sub-list";
-
-          cat.subCategories.forEach((sub) => {
-            const li = document.createElement("li");
-            li.className = "sub-item";
-
-            const topRow = document.createElement("div");
-            topRow.style.display = "flex";
-            topRow.style.justifyContent = "space-between";
-            topRow.style.alignItems = "center";
-            topRow.style.gap = "8px";
-
-            const subLeft = document.createElement("div");
-            if (sub.image) {
-              const sImg = document.createElement("img");
-              sImg.src = sub.image;
-              sImg.alt = sub.name;
-              sImg.className = "thumb";
-              subLeft.appendChild(sImg);
-            }
-            const sName = document.createElement("strong");
-            sName.textContent = sub.name;
-            subLeft.appendChild(sName);
-
-            const delSubBtn = document.createElement("button");
-            delSubBtn.type = "button";
-            delSubBtn.className = "btn btn-small btn-delete";
-            delSubBtn.textContent = "حذف فرعي";
-            delSubBtn.addEventListener("click", () => deleteSubCategory(cat.id, sub.id));
-
-            topRow.appendChild(subLeft);
-            topRow.appendChild(delSubBtn);
-            li.appendChild(topRow);
-
-            if (sub.types?.length) {
-              const tBadge = document.createElement("div");
-              tBadge.className = "badge";
-              tBadge.textContent = "الأنواع: " + sub.types.join(" ، ");
-              li.appendChild(tBadge);
-            }
-
-            if (sub.sizes?.length) {
-              const zBadge = document.createElement("div");
-              zBadge.className = "badge";
-              zBadge.textContent = "الأحجام: " + sub.sizes.join(" ، ");
-              li.appendChild(zBadge);
-            }
-
-            ul.appendChild(li);
-          });
-
-          card.appendChild(ul);
-        } else {
-          const noSub = document.createElement("div");
-          noSub.className = "empty-msg";
-          noSub.style.textAlign = "right";
-          noSub.textContent = "لا توجد أقسام فرعية تحت هذا القسم.";
-          card.appendChild(noSub);
-        }
-
-        categoriesList.appendChild(card);
-      });
-    }
-
-    function startEditMainCategory(id) {
-      const target = categories.find((c) => c.id === id);
-      if (!target) return;
-
-      editingMainId = id;
-      mainCatNameInput.value = target.name;
-      mainCatImageInput.value = "";
-      mainFormTitle.textContent = "✏️ تعديل القسم الرئيسي";
-      saveMainCatBtn.textContent = "تحديث القسم";
-      cancelMainEditBtn.style.display = "inline-block";
-      updateLockStateUI();
-      mainCatNameInput.focus();
-    }
-
-    function resetMainForm() {
-      editingMainId = null;
-      mainCatForm.reset();
-      mainFormTitle.textContent = "➕ إضافة قسم رئيسي";
-      saveMainCatBtn.textContent = "حفظ القسم";
-      cancelMainEditBtn.style.display = "none";
-      updateLockStateUI();
-    }
-
-    cancelMainEditBtn.addEventListener("click", resetMainForm);
-
-    function deleteMainCategory(id) {
-      const target = categories.find((c) => c.id === id);
-      if (!target) return;
-      if (!confirm(`هل تريد حذف القسم الرئيسي "${target.name}" وجميع أقسامه الفرعية؟`)) return;
-
-      categories = categories.filter((c) => c.id !== id);
-      if (editingMainId === id) resetMainForm();
-      saveCategories();
-      renderAll();
-      showToast("تم حذف القسم الرئيسي");
-    }
-
-    function deleteSubCategory(mainId, subId) {
-      const mainCat = categories.find((c) => c.id === mainId);
-      if (!mainCat) return;
-
-      mainCat.subCategories = (mainCat.subCategories || []).filter((s) => s.id !== subId);
-      saveCategories();
-      renderAll();
-      showToast("تم حذف القسم الفرعي");
-    }
-
-    mainCatForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const name = mainCatNameInput.value.trim();
-      if (!name) return;
-
-      const file = mainCatImageInput.files[0];
-      const newImageData = file ? await readFileAsDataURL(file) : "";
-
-      if (editingMainId) {
-        const target = categories.find((c) => c.id === editingMainId);
-        if (target) {
-          target.name = name;
-          if (newImageData) target.image = newImageData;
-        }
-        showToast("تم تحديث القسم الرئيسي");
-        resetMainForm();
-      } else {
-        const newCat = {
-          id: "main_" + Date.now(),
-          name,
-          image: newImageData,
-          subCategories: []
+      const updatesMap = {};
+      for (const [orderId, ord] of completedEntries) {
+        const cleanOrder = {
+          orderId,
+          buyerId: ord.buyerId || "",
+          buyerName: ord.buyerName || "عميل",
+          assignedChallengerId: ord.assignedChallengerId || "",
+          assignedChallengerName: ord.assignedChallengerName || "",
+          challengeTitle: ord.challengeTitle || "",
+          items: ord.items || [],
+          totalAmount: Number(ord.totalAmount) || 0,
+          status: ord.status || "تم التوصيل والاستلام",
+          deliveryImage: ord.deliveryImage || "",
+          completedAt: ord.completedAt || Date.now(),
+          dateTimeText: ord.dateTimeText || ord.completedAtFormatted || new Date().toLocaleString("ar-EG")
         };
-        categories.push(newCat);
-        parentMainSelect.value = newCat.id;
-        mainCatForm.reset();
-        showToast("تمت إضافة القسم الرئيسي بنجاح");
+
+        if (ord.buyerId) {
+          updatesMap[`userOrderHistory/${sKey(ord.buyerId)}/${orderId}`] = cleanOrder;
+        }
+        if (ord.assignedChallengerId) {
+          updatesMap[`challengerHistory/${sKey(ord.assignedChallengerId)}/${orderId}`] = cleanOrder;
+        }
+        updatesMap[`orders/${orderId}`] = null;
       }
 
-      saveCategories();
-      renderAll();
-    });
+      await update(ref(db), updatesMap);
+      notifyAdmin(`تم حذف (${completedEntries.length}) طلب مكتمل بنجاح، وبقيت محفوظة في صفحة طلبات انجز السابقه للمستخدم.`, "success");
+    };
 
-    subCatForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const parentId = parentMainSelect.value;
-      const name = subCatNameInput.value.trim();
-      if (!parentId || !name) return;
-
-      const parentCat = categories.find((c) => c.id === parentId);
-      if (!parentCat) return;
-
-      const types = splitCommaList(subCatTypesInput.value);
-      const sizes = splitCommaList(subCatSizesInput.value);
-      const file = subCatImageInput.files[0];
-      const imageData = file ? await readFileAsDataURL(file) : "";
-
-      parentCat.subCategories = parentCat.subCategories || [];
-      parentCat.subCategories.push({
-        id: "sub_" + Date.now(),
-        name,
-        types,
-        sizes,
-        image: imageData
+    window.approveOrderPayment = async function (orderId) {
+      if (!requireOnline()) return;
+      await update(ref(db, `orders/${orderId}`), {
+        paymentConfirmed: true,
+        paymentStatus: "confirmed",
+        status: "جارى تنفيذ طلبك"
       });
+      notifyAdmin("تم تأكيد استلام الكاش وتحديث حالة الطلب.", "success");
+    };
 
-      saveCategories();
-      renderCategoriesList();
-      subCatForm.reset();
-      parentMainSelect.value = parentId;
-      showToast("تمت إضافة القسم الفرعي بنجاح");
-    });
+    window.markOrderCompleted = async function (orderId) {
+      if (!requireOnline()) return;
+      const ord = state.orders?.[orderId];
+      if (!ord) return;
+      const now = Date.now();
+      await update(ref(db, `orders/${orderId}`), {
+        stage: "completed",
+        orderCompleted: true,
+        deliveryStatus: "completed",
+        status: "تم التوصيل والاستلام",
+        completedAt: now,
+        completedAtFormatted: new Date(now).toLocaleString("ar-EG")
+      });
+      const rec = {
+        orderId,
+        buyerId: ord.buyerId || "",
+        buyerName: ord.buyerName || "عميل",
+        assignedChallengerId: ord.assignedChallengerId || "",
+        assignedChallengerName: ord.assignedChallengerName || "",
+        challengeTitle: ord.challengeTitle || "",
+        items: ord.items || [],
+        totalAmount: Number(ord.totalAmount) || 0,
+        status: "تم التوصيل والاستلام",
+        deliveryImage: ord.deliveryImage || "",
+        completedAt: now,
+        dateTimeText: new Date(now).toLocaleString("ar-EG")
+      };
+      if (ord.buyerId) {
+        await set(ref(db, `userOrderHistory/${sKey(ord.buyerId)}/${orderId}`), rec);
+      }
+      if (ord.assignedChallengerId) {
+        await set(ref(db, `challengerHistory/${sKey(ord.assignedChallengerId)}/${orderId}`), rec);
+      }
+      notifyAdmin("تم تحديد الطلب كمكتمل وحفظه في السجل.", "success");
+    };
 
-    function renderAll() {
-      renderParentSelect();
-      renderCategoriesList();
-      updateLockStateUI();
+    window.deleteSingleOrder = async function (orderId) {
+      if (!requireOnline()) return;
+      if (!confirm("حذف هذا الطلب نهائياً من قاعدة البيانات؟")) return;
+      await remove(ref(db, `orders/${orderId}`));
+      notifyAdmin("تم حذف الطلب.", "success");
+    };
+
+    window.reviewRegRequest = async function (path, reqId, userId, action) {
+      if (!requireOnline()) return;
+      await update(ref(db, `${path}/${reqId}`), { status: action });
+      if (userId) {
+        await update(ref(db, `users/${userId}`), { status: action });
+      }
+      notifyAdmin(action === "approved" ? "تم قبول طلب التسجيل." : "تم رفض طلب التسجيل.", "success");
+    };
+
+    window.toggleBanUser = async function (uid, name, phone, ban) {
+      if (!requireOnline()) return;
+      if (ban) {
+        await set(ref(db, `banned/${sKey(uid)}`), { name, phone, bannedAt: Date.now() });
+        await update(ref(db, `users/${uid}`), { status: "banned" });
+      } else {
+        await remove(ref(db, `banned/${sKey(uid)}`));
+        await update(ref(db, `users/${uid}`), { status: "approved" });
+      }
+      notifyAdmin(ban ? "تم حظر المستخدم." : "تم فك حظر المستخدم.", "success");
+    };
+
+    window.adjustUserBalance = async function (uid, field) {
+      if (!requireOnline()) return;
+      const valStr = prompt(field === "wallet" ? "اكتب الرصيد الجديد بالجنيه:" : "اكتب عدد النقاط الجديد:");
+      if (valStr === null) return;
+      const num = Number(valStr);
+      if (Number.isNaN(num)) return notifyAdmin("قيمة غير صحيحة.", "error");
+      await update(ref(db, `users/${uid}`), { [field]: num });
+      notifyAdmin("تم تحديث البيانات بنجاح.", "success");
+    };
+
+    function getAllDepts() {
+      return [...new Set([...DEFAULT_DEPTS, ...(state.departments || [])])];
     }
 
-    renderAll();
+    function populateDeptSelects() {
+      const depts = getAllDepts();
+      const opts = depts.map((d) => `<option value="${esc(d)}">${esc(d)}</option>`).join("");
+      const p1 = document.getElementById("sub-dept-parent");
+      const p2 = document.getElementById("prod-dept");
+      if (p1) p1.innerHTML = opts;
+      if (p2) p2.innerHTML = opts;
+      window.refreshProdSubDeptSelect();
+    }
+
+    window.refreshProdSubDeptSelect = function () {
+      const dept = document.getElementById("prod-dept")?.value || "";
+      const subMap = Object.assign({}, state.subDepartments?.[sKey(dept)] || {}, state.subDepartments?.[dept] || {});
+      const subs = Object.values(subMap).map((x) => x?.name).filter(Boolean);
+      const sel = document.getElementById("prod-subdept");
+      if (sel) {
+        sel.innerHTML = `<option value="">بدون قسم فرعي</option>` + subs.map((s) => `<option value="${esc(s)}">${esc(s)}</option>`).join("");
+      }
+    };
+
+    window.addMainDepartment = async function () {
+      if (!requireOnline()) return;
+      const name = document.getElementById("new-dept-name").value.trim();
+      if (!name) return notifyAdmin("اكتب اسم القسم.", "error");
+      const imgFile = document.getElementById("new-dept-img").files?.[0];
+      const image = await readFileAsBase64(imgFile);
+
+      const list = getAllDepts();
+      if (!list.includes(name)) {
+        await set(ref(db, "departments"), [...new Set([...(state.departments || []), name])]);
+      }
+      if (image) {
+        await set(ref(db, `departmentsMeta/${sKey(name)}`), { name, image });
+      }
+      document.getElementById("new-dept-name").value = "";
+      document.getElementById("new-dept-img").value = "";
+      notifyAdmin("تم إضافة القسم بنجاح.", "success");
+    };
+
+    window.addSubDepartment = async function () {
+      if (!requireOnline()) return;
+      const parent = document.getElementById("sub-dept-parent").value;
+      const name = document.getElementById("sub-dept-name").value.trim();
+      if (!parent || !name) return notifyAdmin("اختر القسم الرئيسي واكتب اسم القسم الفرعي.", "error");
+      const imgFile = document.getElementById("sub-dept-img").files?.[0];
+      const image = await readFileAsBase64(imgFile);
+      const types = parseList(document.getElementById("sub-dept-types").value);
+      const sizes = parseList(document.getElementById("sub-dept-sizes").value);
+
+      await set(ref(db, `subDepartments/${sKey(parent)}/${sKey(name)}`), {
+        name,
+        image,
+        types,
+        sizes
+      });
+      document.getElementById("sub-dept-name").value = "";
+      document.getElementById("sub-dept-img").value = "";
+      document.getElementById("sub-dept-types").value = "";
+      document.getElementById("sub-dept-sizes").value = "";
+      window.refreshProdSubDeptSelect();
+      notifyAdmin("تم إضافة القسم الفرعي.", "success");
+    };
+
+    window.addProductItem = async function () {
+      if (!requireOnline()) return;
+      const dept = document.getElementById("prod-dept").value;
+      const subDept = document.getElementById("prod-subdept").value;
+      const title = document.getElementById("prod-title").value.trim();
+      const price = Number(document.getElementById("prod-price").value) || 0;
+      const isOffer = Boolean(document.getElementById("prod-is-offer")?.checked);
+      if (!dept || !title) return notifyAdmin("اختر القسم واكتب اسم المنتج.", "error");
+
+      const availableTypes = parseList(document.getElementById("prod-types").value);
+      const availableSizes = parseList(document.getElementById("prod-sizes").value);
+      const imgFile = document.getElementById("prod-img").files?.[0];
+      const image = await readFileAsBase64(imgFile);
+
+      await push(ref(db, `products/${sKey(dept)}`), {
+        title,
+        price,
+        subDept,
+        isOffer,
+        availableTypes,
+        availableSizes,
+        image,
+        createdAt: Date.now()
+      });
+      document.getElementById("prod-title").value = "";
+      document.getElementById("prod-price").value = "";
+      document.getElementById("prod-types").value = "";
+      document.getElementById("prod-sizes").value = "";
+      document.getElementById("prod-img").value = "";
+      if (document.getElementById("prod-is-offer")) document.getElementById("prod-is-offer").checked = false;
+      notifyAdmin("تم حفظ المنتج / العرض.", "success");
+    };
+
+    window.editProductItem = async function (dept, prodId) {
+      if (!requireOnline()) return;
+      const pMap = Object.assign({}, state.products?.[sKey(dept)] || {}, state.products?.[dept] || {});
+      const cur = pMap[prodId];
+      if (!cur) return;
+      const nextTitle = prompt("اسم المنتج الجديد:", cur.title || "");
+      if (nextTitle === null || !nextTitle.trim()) return;
+      const nextPriceStr = prompt("السعر الجديد (جنيه):", String(Number(cur.price) || 0));
+      if (nextPriceStr === null) return;
+      const nextPrice = Number(nextPriceStr);
+      if (Number.isNaN(nextPrice)) return notifyAdmin("السعر غير صحيح.", "error");
+      await update(ref(db, `products/${sKey(dept)}/${prodId}`), {
+        title: nextTitle.trim(),
+        price: nextPrice
+      });
+      notifyAdmin("تم تعديل المنتج بنجاح.", "success");
+    };
+
+    window.deleteProductItem = async function (dept, prodId) {
+      if (!requireOnline()) return;
+      await remove(ref(db, `products/${sKey(dept)}/${prodId}`));
+      notifyAdmin("تم حذف المنتج.", "success");
+    };
+
+    window.addChallengeItem = async function () {
+      if (!requireOnline()) return;
+      const title = document.getElementById("chal-title").value.trim();
+      const details = document.getElementById("chal-details").value.trim();
+      const reward = Number(document.getElementById("chal-reward").value) || 0;
+      if (!title) return notifyAdmin("اكتب عنوان التحدي.", "error");
+      const imgFile = document.getElementById("chal-img").files?.[0];
+      const image = await readFileAsBase64(imgFile);
+
+      await push(ref(db, "challenges"), {
+        title,
+        details,
+        reward,
+        image,
+        completed: false,
+        status: "متاح",
+        createdAt: Date.now()
+      });
+      document.getElementById("chal-title").value = "";
+      document.getElementById("chal-details").value = "";
+      document.getElementById("chal-reward").value = "";
+      document.getElementById("chal-img").value = "";
+      notifyAdmin("تم إضافة التحدي.", "success");
+    };
+
+    window.deleteChallengeItem = async function (chalId) {
+      if (!requireOnline()) return;
+      await remove(ref(db, `challenges/${chalId}`));
+      notifyAdmin("تم حذف التحدي.", "success");
+    };
+
+    window.addCashPhone = async function () {
+      if (!requireOnline()) return;
+      const phone = document.getElementById("cash-phone-input").value.trim();
+      if (!/^01[0125][0-9]{8}$/.test(phone)) return notifyAdmin("أدخل رقم موبايل صحيح (11 رقماً).", "error");
+      const current = Array.isArray(state.cashPhones) ? state.cashPhones : [];
+      if (current.length >= 5) return notifyAdmin("الحد الأقصى 5 أرقام كاش.", "error");
+      await set(ref(db, "cashPhones"), [...new Set([...current, phone])]);
+      document.getElementById("cash-phone-input").value = "";
+      notifyAdmin("تم إضافة رقم الكاش.", "success");
+    };
+
+    window.removeCashPhone = async function (idx) {
+      if (!requireOnline()) return;
+      const list = Array.isArray(state.cashPhones) ? [...state.cashPhones] : [];
+      list.splice(idx, 1);
+      await set(ref(db, "cashPhones"), list);
+      notifyAdmin("تم حذف رقم الكاش.", "success");
+    };
+
+    window.sendAdminMessageOrGift = async function () {
+      if (!requireOnline()) return;
+      const targetName = document.getElementById("msg-target-name").value.trim();
+      const text = document.getElementById("msg-text").value.trim();
+      if (!text) return notifyAdmin("اكتب نص الرسالة أو الهدية.", "error");
+      const imgFile = document.getElementById("msg-img")?.files?.[0];
+      const image = await readFileAsBase64(imgFile);
+
+      const now = Date.now();
+      const dateTimeText = new Date(now).toLocaleString("ar-EG");
+      if (targetName) {
+        const entry = Object.entries(state.users || {}).find(
+          ([, u]) => String(u.name || "").trim().toLowerCase() === targetName.toLowerCase()
+        );
+        const uid = entry ? entry[0] : targetName;
+        await push(ref(db, `userMessages/${sKey(uid)}`), { text, image, dateTimeText, createdAt: now });
+      } else {
+        await push(ref(db, "gifts"), { title: text, details: dateTimeText, image, targetName: "", createdAt: now });
+      }
+      document.getElementById("msg-text").value = "";
+      if (document.getElementById("msg-img")) document.getElementById("msg-img").value = "";
+      notifyAdmin("تم الإرسال بنجاح.", "success");
+    };
+
+    function renderAdmin() {
+      const ordersArr = Object.entries(state.orders || {});
+      const completedCount = ordersArr.filter(([, o]) => isCompletedOrderAdmin(o)).length;
+      const usersCount = Object.keys(state.users || {}).length;
+      const chalCount = Object.keys(state.challenges || {}).length;
+
+      document.getElementById("admin-stats").innerHTML = `
+        <div class="stat-box"><div class="v">${ordersArr.length}</div><div class="l">إجمالي الطلبات</div></div>
+        <div class="stat-box"><div class="v">${completedCount}</div><div class="l">الطلبات المكتملة</div></div>
+        <div class="stat-box"><div class="v">${usersCount}</div><div class="l">المستخدمون</div></div>
+        <div class="stat-box"><div class="v">${chalCount}</div><div class="l">التحديات</div></div>
+        <div class="stat-box"><div class="v">${(state.cashPhones || []).length}</div><div class="l">أرقام الكاش</div></div>
+      `;
+
+      const sortedOrders = ordersArr.sort(([, a], [, b]) => (b.createdAt || 0) - (a.createdAt || 0));
+      document.getElementById("admin-orders-list").innerHTML = sortedOrders.length
+        ? sortedOrders.map(([id, o]) => {
+            const done = isCompletedOrderAdmin(o);
+            const customNotes = (o.items || [])
+              .filter((i) => i.isCustomRequest || i.customRequestText)
+              .map((i) => `${esc(i.dept || "")}: ${esc(i.customRequestText || i.title)}`)
+              .join(" | ") || (o.customRequestText ? `${esc(o.dept || "")}: ${esc(o.customRequestText)}` : "");
+            const itemsSummary = (o.items || [])
+              .map((i) => {
+                const v = [i.itemType, i.itemSize].filter(Boolean).join(" • ");
+                return `${esc(i.title)}${v ? ` [${esc(v)}]` : ""} (${Number(i.price) || 0} جنيه)`;
+              })
+              .join(" ، ");
+            return `
+              <div class="box ${done ? "done-box" : ""}">
+                <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+                  <strong>طلب #${esc(id.slice(-6))} • ${esc(o.buyerName || "عميل")} (${esc(o.buyerPhone || "")})</strong>
+                  <span class="badge">${esc(o.status || "قيد المراجعة")}</span>
+                </div>
+                <div style="font-size:13px; margin-top:6px;">
+                  <strong>الإجمالي:</strong> ${Number(o.totalAmount) || 0} جنيه •
+                  <strong>طريقة الدفع:</strong> ${esc(o.paymentMethod || "غير محدد")}
+                  ${o.cashReceiverPhone ? ` • <strong>محول إلى:</strong> ${esc(o.cashReceiverPhone)}` : ""}
+                  ${o.payerPhone ? ` • <strong>من رقم:</strong> ${esc(o.payerPhone)}` : ""}
+                </div>
+                ${itemsSummary ? `<div style="font-size:13px; margin-top:4px;"><strong>الأصناف:</strong> ${itemsSummary}</div>` : ""}
+                ${customNotes ? `<div style="font-size:13px; margin-top:4px; color:#581c87;"><strong>طلب مكتوب:</strong> ${customNotes}</div>` : ""}
+                ${o.receiptImage ? `<img src="${o.receiptImage}" class="thumb-sm" alt="صورة الإيصال" />` : ""}
+                ${o.deliveryImage ? `<img src="${o.deliveryImage}" class="thumb-sm" alt="صورة التوصيل" />` : ""}
+                <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
+                  ${o.paymentStatus !== "confirmed" && !o.paymentConfirmed ? `<button type="button" class="btn-blue" onclick="approveOrderPayment('${esc(id)}')">تأكيد استلام الكاش</button>` : ""}
+                  ${!done ? `<button type="button" class="btn-success" onclick="markOrderCompleted('${esc(id)}')">تحديد كمكتمل</button>` : ""}
+                  <button type="button" class="btn-danger" onclick="deleteSingleOrder('${esc(id)}')">حذف الطلب</button>
+                </div>
+              </div>
+            `;
+          }).join("")
+        : `<div class="box">لا توجد طلبات حالياً.</div>`;
+
+      const regCombined = [
+        ...Object.entries(state.clientRegRequests || {}).map(([id, r]) => ({ id, path: "clientRegRequests", ...r })),
+        ...Object.entries(state.challengerRegRequests || {}).map(([id, r]) => ({ id, path: "challengerRegRequests", ...r }))
+      ].filter((r) => r.status === "pending");
+
+      document.getElementById("admin-reg-requests-list").innerHTML = regCombined.length
+        ? regCombined.map((r) => {
+            const matchedUser = Object.entries(state.users || {}).find(
+              ([, u]) => String(u.name || "").trim().toLowerCase() === String(r.name || "").trim().toLowerCase()
+            );
+            const uid = matchedUser ? matchedUser[0] : "";
+            return `
+              <div class="box" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+                <div>
+                  <strong>${esc(r.name)}</strong> • ${esc(r.phone)} • <span class="badge">${esc(r.role)}</span>
+                </div>
+                <div style="display:flex; gap:8px;">
+                  <button type="button" class="btn-success" onclick="reviewRegRequest('${esc(r.path)}', '${esc(r.id)}', '${esc(uid)}', 'approved')">قبول</button>
+                  <button type="button" class="btn-danger" onclick="reviewRegRequest('${esc(r.path)}', '${esc(r.id)}', '${esc(uid)}', 'rejected')">رفض</button>
+                </div>
+              </div>
+            `;
+          }).join("")
+        : `<div class="box">لا توجد طلبات تسجيل معلقة.</div>`;
+
+      const usersArr = Object.entries(state.users || {});
+      document.getElementById("admin-users-list").innerHTML = usersArr.length
+        ? usersArr.map(([uid, u]) => {
+            const isBanned = Boolean(state.banned?.[sKey(uid)]);
+            return `
+              <div class="box" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+                <div>
+                  <strong>${esc(u.name)}</strong> • ${esc(u.phone)} • <span class="badge">${esc(u.role)}</span> •
+                  الرصيد: <strong>${Number(u.wallet) || 0} جنيه</strong> • النقاط: <strong>${Number(u.points) || 0}</strong>
+                </div>
+                <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                  <button type="button" class="btn-blue" onclick="adjustUserBalance('${esc(uid)}', 'wallet')">تعديل الرصيد</button>
+                  <button type="button" class="btn-amber" onclick="adjustUserBalance('${esc(uid)}', 'points')">تعديل النقاط</button>
+                  <button type="button" class="${isBanned ? "btn-success" : "btn-danger"}" onclick="toggleBanUser('${esc(uid)}', '${esc(u.name)}', '${esc(u.phone)}', ${!isBanned})">
+                    ${isBanned ? "فك الحظر" : "حظر"}
+                  </button>
+                </div>
+              </div>
+            `;
+          }).join("")
+        : `<div class="box">لا يوجد مستخدمون مسجلون.</div>`;
+
+      populateDeptSelects();
+      const prodCards = [];
+      for (const d of getAllDepts()) {
+        const pMap = Object.assign({}, state.products?.[sKey(d)] || {}, state.products?.[d] || {});
+        for (const [pid, p] of Object.entries(pMap)) {
+          prodCards.push(`
+            <div class="box">
+              ${p.image ? `<img src="${p.image}" class="thumb-sm" alt="${esc(p.title)}" /><br/>` : ""}
+              <strong>${esc(p.title)}</strong> • <span class="badge">${esc(d)}</span>
+              ${p.subDept ? `<span class="badge">${esc(p.subDept)}</span>` : ""}
+              ${p.isOffer ? `<span class="badge">عرض خاص</span>` : ""}<br/>
+              السعر: <strong>${Number(p.price) || 0} جنيه</strong>
+              <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
+                <button type="button" class="btn-blue" onclick="editProductItem('${esc(d)}', '${esc(pid)}')">تعديل</button>
+                <button type="button" class="btn-danger" onclick="deleteProductItem('${esc(d)}', '${esc(pid)}')">حذف المنتج</button>
+              </div>
+            </div>
+          `);
+        }
+      }
+      document.getElementById("admin-products-preview").innerHTML = prodCards.length
+        ? `<h4>المنتجات والعروض المضافة (${prodCards.length})</h4><div class="grid-2">${prodCards.join("")}</div>`
+        : "";
+
+      const chals = Object.entries(state.challenges || {});
+      document.getElementById("admin-challenges-list").innerHTML = chals.length
+        ? chals.map(([id, c]) => `
+          <div class="box" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+            <div>
+              ${c.image ? `<img src="${c.image}" class="thumb-sm" alt="${esc(c.title)}" /><br/>` : ""}
+              <strong>${esc(c.title)}</strong> • <strong>${Number(c.reward) || 0} جنيه</strong> • <span class="badge">${esc(c.status || "متاح")}</span>
+              <div style="font-size:13px;">${esc(c.details || "")}</div>
+            </div>
+            <button type="button" class="btn-danger" onclick="deleteChallengeItem('${esc(id)}')">حذف التحدي</button>
+          </div>
+        `).join("")
+        : `<div class="box">لا توجد تحديات مضافة.</div>`;
+
+      const phones = Array.isArray(state.cashPhones) ? state.cashPhones : [];
+      document.getElementById("admin-cash-phones-list").innerHTML = phones.length
+        ? phones.map((p, idx) => `
+          <div class="box" style="display:flex; justify-content:space-between; align-items:center;">
+            <strong>${esc(p)}</strong>
+            <button type="button" class="btn-danger" onclick="removeCashPhone(${idx})">حذف</button>
+          </div>
+        `).join("")
+        : `<div class="box">لا توجد أرقام كاش مضافة.</div>`;
+
+      const cStatsEntries = Object.entries(state.challengersStats || {});
+      document.getElementById("admin-challengers-stats-list").innerHTML = cStatsEntries.length
+        ? cStatsEntries.map(([k, st]) => `
+          <div class="box">
+            <strong>${esc(st.name || k)}</strong> • المهام المنجزة: <strong>${Number(st.completedCount) || 0}</strong> •
+            إجمالي المكافآت: <strong>${Number(st.totalEarned) || 0} جنيه</strong>
+          </div>
+        `).join("")
+        : `<div class="box">لا توجد إحصائيات متسابقين بعد.</div>`;
+
+      const refEntries = Object.entries(state.referrals || {});
+      document.getElementById("admin-referrals-list").innerHTML = refEntries.length
+        ? refEntries.map(([invKey, rData]) => {
+            const sum = rData?.summary || {};
+            return `
+              <div class="box">
+                <strong>دعوات: ${esc(invKey)}</strong> • المدعوون: <strong>${Number(sum.invitedCount) || 0}</strong> •
+                التحويلات النشطة: <strong>${Number(sum.activeConversions) || 0}</strong> •
+                الإجمالي: <strong>${Number(sum.totalVolume) || 0} جنيه</strong>
+              </div>
+            `;
+          }).join("")
+        : `<div class="box">لا توجد إحالات مسجلة بعد.</div>`;
+
+      const userHistItems = Object.values(state.userOrderHistory || {}).flatMap((m) => Object.values(m || {}));
+      const chalHistItems = Object.values(state.challengerHistory || {}).flatMap((m) => Object.values(m || {}));
+      const allHist = [...userHistItems, ...chalHistItems].sort((a, b) => (b.completedAt || 0) - (a.completedAt || 0));
+      document.getElementById("admin-histories-list").innerHTML = allHist.length
+        ? allHist.map((h) => `
+          <div class="box done-box">
+            <strong>${esc(h.buyerName || h.assignedChallengerName || "سجل")}</strong> •
+            <strong>${Number(h.totalAmount) || 0} جنيه</strong> • <span class="badge">${esc(h.status || "مكتمل")}</span>
+            ${h.dateTimeText ? `<div style="font-size:12px;">${esc(h.dateTimeText)}</div>` : ""}
+          </div>
+        `).join("")
+        : `<div class="box">لا توجد سجلات محفوظة بعد.</div>`;
+    }
+
+    onValue(ref(db, "orders"), (s) => { state.orders = s.val() || {}; renderAdmin(); });
+    onValue(ref(db, "customDepartmentRequests"), (s) => { state.customDepartmentRequests = s.val() || {}; renderAdmin(); });
+    onValue(ref(db, "users"), (s) => { state.users = s.val() || {}; renderAdmin(); });
+    onValue(ref(db, "banned"), (s) => { state.banned = s.val() || {}; renderAdmin(); });
+    onValue(ref(db, "clientRegRequests"), (s) => { state.clientRegRequests = s.val() || {}; renderAdmin(); });
+    onValue(ref(db, "challengerRegRequests"), (s) => { state.challengerRegRequests = s.val() || {}; renderAdmin(); });
+    onValue(ref(db, "departments"), (s) => { state.departments = s.val() || []; renderAdmin(); });
+    onValue(ref(db, "departmentsMeta"), (s) => { state.departmentsMeta = s.val() || {}; renderAdmin(); });
+    onValue(ref(db, "subDepartments"), (s) => { state.subDepartments = s.val() || {}; renderAdmin(); });
+    onValue(ref(db, "products"), (s) => { state.products = s.val() || {}; renderAdmin(); });
+    onValue(ref(db, "challenges"), (s) => { state.challenges = s.val() || {}; renderAdmin(); });
+    onValue(ref(db, "cashPhones"), (s) => { state.cashPhones = s.val() || []; renderAdmin(); });
+    onValue(ref(db, "challengersStats"), (s) => { state.challengersStats = s.val() || {}; renderAdmin(); });
+    onValue(ref(db, "userOrderHistory"), (s) => { state.userOrderHistory = s.val() || {}; renderAdmin(); });
+    onValue(ref(db, "challengerHistory"), (s) => { state.challengerHistory = s.val() || {}; renderAdmin(); });
+    onValue(ref(db, "referrals"), (s) => { state.referrals = s.val() || {}; renderAdmin(); });
   </script>
 </body>
 </html>
