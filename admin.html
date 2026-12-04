@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>انجز للخصومات والمهام والمكافآت</title>
+  <title>لوحة تحكم الأدمن • انجز للخصومات والمهام والمكافآت</title>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -16,77 +16,10 @@
       min-height: 100vh;
       line-height: 1.65;
     }
-    @keyframes fadeSlide {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes auroraGlow {
-      0%, 100% { box-shadow: 0 0 24px rgba(253, 224, 71, 0.35), 0 0 45px rgba(236, 72, 153, 0.25); }
-      50% { box-shadow: 0 0 36px rgba(56, 189, 248, 0.5), 0 0 55px rgba(168, 85, 247, 0.4); }
-    }
-    .splash-screen {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      background: radial-gradient(circle at 20% 20%, rgba(236, 72, 153, 0.38), transparent 50%),
-                  radial-gradient(circle at 80% 25%, rgba(16, 185, 129, 0.3), transparent 50%),
-                  radial-gradient(circle at 50% 85%, rgba(56, 189, 248, 0.35), transparent 55%),
-                  linear-gradient(145deg, #070b14, #240b4c, #082f49);
-      color: #ffffff;
-      text-align: center;
-    }
-    .splash-card {
-      max-width: 560px;
-      width: 100%;
-      background: linear-gradient(160deg, rgba(15, 23, 42, 0.88), rgba(46, 16, 101, 0.78));
-      backdrop-filter: blur(10px);
-      border: 2px solid rgba(253, 224, 71, 0.7);
-      border-radius: 28px;
-      padding: 34px 24px;
-      animation: auroraGlow 2.8s infinite ease-in-out;
-    }
-    .splash-title {
-      font-size: 24px;
-      font-weight: bold;
-      background: linear-gradient(90deg, #fde047, #f472b6, #38bdf8);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      margin: 0 0 18px;
-    }
-    .countdown-num {
-      font-size: 54px;
-      font-weight: bold;
-      color: #38bdf8;
-      text-shadow: 0 0 22px rgba(56, 189, 248, 0.65);
-      margin: 10px 0 16px;
-    }
-    .progress-track {
-      width: 100%;
-      height: 22px;
-      background: rgba(255, 255, 255, 0.14);
-      border-radius: 999px;
-      overflow: hidden;
-      border: 1px solid rgba(253, 224, 71, 0.45);
-    }
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, #f59e0b, #ec4899, #8b5cf6, #10b981, #38bdf8);
-      transition: width 0.25s linear;
-    }
-    .progress-label {
-      margin-top: 10px;
-      font-size: 17px;
-      font-weight: bold;
-      color: #fde047;
-    }
     .wrap {
-      max-width: 1080px;
+      max-width: 1180px;
       margin: 0 auto;
       padding: 16px 14px 70px;
-      display: none;
     }
     .top-header {
       background: linear-gradient(120deg, #0f172a 0%, #7e22ce 45%, #db2777 80%, #0284c7 100%);
@@ -108,7 +41,6 @@
       padding: 20px 18px;
       box-shadow: 0 16px 40px rgba(0, 0, 0, 0.32);
       border: 1px solid rgba(168, 85, 247, 0.22);
-      animation: fadeSlide 0.22s ease-out;
     }
     .notice {
       display: none;
@@ -123,52 +55,18 @@
     }
     .notice.error { background: #fef2f2; color: #991b1b; border-color: #fca5a5; }
     .notice.success { background: #ecfdf5; color: #065f46; border-color: #6ee7b7; }
-
-    .choice-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
-      margin-top: 14px;
-    }
-    @media (min-width: 600px) {
-      .choice-grid { grid-template-columns: 1fr 1fr; }
-    }
-    .choice-card {
-      border: 2px solid #c084fc;
-      border-radius: 22px;
-      padding: 28px 18px;
-      text-align: center;
-      cursor: pointer;
-      background: linear-gradient(145deg, #ffffff 0%, #fae8ff 50%, #e0f2fe 100%);
-      box-shadow: 0 10px 24px rgba(126, 34, 206, 0.14);
-      transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
-    }
-    .choice-card:hover {
-      transform: translateY(-3px);
-      border-color: #ec4899;
-      box-shadow: 0 14px 28px rgba(236, 72, 153, 0.25);
-    }
-    .choice-card .ico { font-size: 42px; margin-bottom: 8px; }
-    .choice-card .lbl {
-      font-size: 22px;
-      font-weight: bold;
-      background: linear-gradient(90deg, #1e1b4b, #9d174d, #0369a1);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
     button {
       font-family: inherit;
       cursor: pointer;
       border: none;
       border-radius: 12px;
-      padding: 10px 15px;
-      font-size: 14px;
+      padding: 9px 14px;
+      font-size: 13px;
       font-weight: bold;
       transition: transform 0.12s ease, filter 0.14s ease;
     }
     button:hover:not(:disabled) { transform: translateY(-1px); filter: brightness(1.04); }
-    button:active:not(:disabled) { transform: scale(0.94); filter: brightness(0.93); }
+    button:active:not(:disabled) { transform: scale(0.95); }
     .btn-primary { background: linear-gradient(135deg, #9333ea, #ec4899); color: #fff; }
     .btn-blue { background: linear-gradient(135deg, #06b6d4, #2563eb); color: #fff; }
     .btn-success { background: linear-gradient(135deg, #10b981, #059669); color: #fff; }
@@ -176,7 +74,14 @@
     .btn-danger { background: linear-gradient(135deg, #ef4444, #be123c); color: #fff; }
     .btn-dark { background: linear-gradient(135deg, #0f172a, #312e81); color: #fff; }
     .btn-soft { background: linear-gradient(135deg, #f1f5f9, #e2e8f0); color: #0f172a; border: 1px solid #cbd5e1; }
-
+    .nav-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid #e9d5ff;
+    }
     .box {
       background: linear-gradient(145deg, #ffffff, #f8fafc);
       border: 1.5px solid #e2e8f0;
@@ -185,73 +90,41 @@
       margin-bottom: 12px;
       box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
     }
-    .box.selected-item {
-      border: 3px solid #10b981;
-      background: linear-gradient(145deg, #ecfdf5, #d1fae5);
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
     }
-    .box.done-box {
-      background: linear-gradient(145deg, #f0fdf4, #dcfce7);
-      border-color: #34d399;
+    @media (min-width: 720px) {
+      .grid-2 { grid-template-columns: 1fr 1fr; }
     }
     .grid-3 {
       display: grid;
       grid-template-columns: 1fr;
       gap: 12px;
     }
-    @media (min-width: 680px) {
+    @media (min-width: 780px) {
       .grid-3 { grid-template-columns: repeat(3, 1fr); }
     }
-    .card-img {
+    .form-group { margin-bottom: 10px; }
+    label { display: block; font-size: 13px; font-weight: bold; margin-bottom: 5px; color: #1e1b4b; }
+    input, select, textarea {
       width: 100%;
-      height: 170px;
-      object-fit: cover;
-      border-radius: 12px;
-      border: 1px solid #cbd5e1;
-      user-select: none;
-      -webkit-user-select: none;
-    }
-    .price-badge {
-      display: inline-block;
-      margin-top: 8px;
-      padding: 5px 12px;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #0f172a, #581c87);
-      color: #fde047;
-      font-weight: bold;
-      font-size: 15px;
-    }
-    .form-group { margin-bottom: 12px; }
-    label { display: block; font-size: 14px; font-weight: bold; margin-bottom: 6px; color: #1e1b4b; }
-    input, select {
-      width: 100%;
-      padding: 11px;
+      padding: 10px;
       border: 1.5px solid #cbd5e1;
       border-radius: 12px;
-      font-size: 14px;
+      font-size: 13px;
       font-family: inherit;
       background: #fff;
       color: #0f172a;
-    }
-    .cart-fab {
-      position: fixed;
-      bottom: 18px;
-      left: 18px;
-      z-index: 50;
-      background: linear-gradient(135deg, #f59e0b, #ec4899, #8b5cf6);
-      color: #fff;
-      padding: 13px 18px;
-      border-radius: 999px;
-      font-weight: bold;
-      box-shadow: 0 12px 26px rgba(236, 72, 153, 0.45);
-      display: none;
     }
     .stats-strip {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
-    @media (min-width: 640px) {
+    @media (min-width: 680px) {
       .stats-strip { grid-template-columns: repeat(4, 1fr); }
     }
     .stat-box {
@@ -262,11 +135,11 @@
       text-align: center;
       border: 1px solid rgba(253, 224, 71, 0.35);
     }
-    .stat-box .v { font-size: 18px; font-weight: bold; color: #fde047; }
+    .stat-box .v { font-size: 20px; font-weight: bold; color: #fde047; }
     .stat-box .l { font-size: 12px; color: #e9d5ff; }
     .thumb-sm {
-      max-width: 240px;
-      max-height: 190px;
+      max-width: 220px;
+      max-height: 170px;
       border-radius: 10px;
       margin-top: 8px;
       border: 1px solid #cbd5e1;
@@ -284,257 +157,243 @@
       font-weight: bold;
       margin: 2px;
     }
+    .badge-ok { background: #dcfce7; color: #166534; padding: 3px 8px; border-radius: 8px; font-size: 12px; font-weight: bold; }
+    .badge-wait { background: #fef3c7; color: #92400e; padding: 3px 8px; border-radius: 8px; font-size: 12px; font-weight: bold; }
+    .badge-ban { background: #fee2e2; color: #991b1b; padding: 3px 8px; border-radius: 8px; font-size: 12px; font-weight: bold; }
   </style>
 </head>
 <body>
-  <div id="splash-screen" class="splash-screen">
-    <div class="splash-card">
-      <div class="splash-title">مرحبا بك فى تطبيق انجز للخصومات والمهام والمكافآت</div>
-      <div class="countdown-num" id="splash-countdown">30</div>
-      <div class="progress-track">
-        <div class="progress-fill" id="splash-progress-fill"></div>
+  <div id="admin-login-wrap" class="wrap" style="max-width:460px; padding-top:60px;">
+    <div class="panel">
+      <h2 style="margin-top:0; color:#3b0764; text-align:center;">🔐 دخول لوحة تحكم الأدمن</h2>
+      <div class="form-group">
+        <label for="admin-pass-input">كلمة مرور الإدارة</label>
+        <input type="password" id="admin-pass-input" placeholder="أدخل رمز الأدمن..." onkeydown="if(event.key==='Enter') adminLogin()" />
       </div>
-      <div class="progress-label" id="splash-progress-label">0%</div>
+      <button type="button" class="btn-primary" style="width:100%;" onclick="adminLogin()">دخول اللوحة</button>
+      <div id="login-err" style="color:#be123c; font-size:13px; font-weight:bold; margin-top:10px; display:none;">كلمة المرور غير صحيحة</div>
     </div>
   </div>
 
-  <button type="button" id="cart-fab" class="cart-fab" onclick="openCartView()">
-    🛒 عربة التسوق (<span id="cart-fab-count">0</span>)
-  </button>
-
-  <div id="main-wrap" class="wrap">
+  <div id="admin-main-wrap" class="wrap" style="display:none;">
     <div class="top-header">
       <div>
-        <strong style="font-size:19px; color:#fde047;">انجز • ENGZ</strong>
-        <div id="header-sub" style="font-size:12px; opacity:0.95;"></div>
+        <strong style="font-size:19px; color:#fde047;">لوحة تحكم الأدمن • انجز ENGZ</strong>
+        <div style="font-size:12px; opacity:0.95;">إدارة شاملة للعملاء، المتسابقين، الأقسام، المنتجات، الكاش، والتحديات</div>
       </div>
-      <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <button type="button" class="btn-soft" onclick="goToChoiceScreen()">صفحة الاختيار</button>
-        <button type="button" class="btn-dark" onclick="resetSession()">خروج</button>
-      </div>
-    </div>
-
-    <div id="user-notice" class="notice"></div>
-
-    <div id="screen-choice" class="panel" style="display:none;">
-      <h2 style="margin-top:0; color:#3b0764;">اختر نوع الدخول</h2>
-      <div class="choice-grid">
-        <div class="choice-card" onclick="chooseRole('client')">
-          <div class="ico">🛍️</div>
-          <div class="lbl">عميل</div>
-        </div>
-        <div class="choice-card" onclick="chooseRole('challenger')">
-          <div class="ico">🏆</div>
-          <div class="lbl">تحدى</div>
-        </div>
+      <div>
+        <button type="button" class="btn-dark" onclick="adminLogout()">تسجيل خروج</button>
       </div>
     </div>
 
-    <div id="screen-client-entry" class="panel" style="display:none;">
-      <h2 style="margin-top:0; color:#3b0764;">صفحة العميل</h2>
-      <div class="choice-grid">
-        <div class="choice-card" onclick="openRegistrationView('client')">
-          <div class="ico">📝</div>
-          <div class="lbl">تسجيل</div>
-        </div>
-        <div class="choice-card" onclick="openSubscriberView('client')">
-          <div class="ico">✅</div>
-          <div class="lbl">مشترك</div>
-        </div>
-      </div>
-      <div style="margin-top:14px;">
-        <button type="button" class="btn-soft" onclick="goToChoiceScreen()">عودة</button>
-      </div>
-    </div>
+    <div id="admin-notice" class="notice"></div>
 
-    <div id="screen-challenger-entry" class="panel" style="display:none;">
-      <h2 style="margin-top:0; color:#3b0764;">صفحة تسجيل المتسابق (تحدى)</h2>
-      <div class="choice-grid">
-        <div class="choice-card" onclick="openRegistrationView('challenger')">
-          <div class="ico">📝</div>
-          <div class="lbl">تسجيل</div>
-        </div>
-        <div class="choice-card" onclick="openSubscriberView('challenger')">
-          <div class="ico">✅</div>
-          <div class="lbl">مشترك</div>
-        </div>
-      </div>
-      <div style="margin-top:14px;">
-        <button type="button" class="btn-soft" onclick="goToChoiceScreen()">عودة</button>
-      </div>
-    </div>
+    <div class="panel">
+      <div id="admin-stats" class="stats-strip"></div>
 
-    <div id="screen-register" class="panel" style="display:none;">
-      <h2 style="margin-top:0; color:#3b0764;" id="register-heading">صفحة التسجيل</h2>
-      <div class="form-group">
-        <label for="reg-name">الاسم (يجب أن يكون فريداً غير مكرر)</label>
-        <input type="text" id="reg-name" placeholder="اكتب اسمك..." />
-      </div>
-      <div class="form-group">
-        <label for="reg-phone">رقم التلفون (رقم موبايل يعمل في مصر - 11 رقماً)</label>
-        <input type="tel" id="reg-phone" placeholder="01xxxxxxxxx" maxlength="11" />
-      </div>
-      <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <button type="button" class="btn-success" onclick="submitRegistrationRequest()">تأكيد</button>
-        <button type="button" class="btn-soft" onclick="backFromRegister()">عودة</button>
-      </div>
-      <div id="reg-status-box" class="box" style="display:none; margin-top:14px;"></div>
-    </div>
-
-    <div id="screen-subscriber" class="panel" style="display:none;">
-      <h2 style="margin-top:0; color:#3b0764;" id="subscriber-heading">صفحة المشتركين</h2>
-      <div class="form-group">
-        <label for="sub-name">الاسم (غير مكرر)</label>
-        <input type="text" id="sub-name" placeholder="اكتب اسمك المسجل..." />
-      </div>
-      <div class="form-group">
-        <label for="sub-phone1">رقم التلفون الأول (صالح في مصر - 11 رقماً)</label>
-        <input type="tel" id="sub-phone1" placeholder="01xxxxxxxxx" maxlength="11" />
-      </div>
-      <div class="form-group">
-        <label for="sub-phone2">ربط رقم موبايل ثانٍ (اختياري - 11 رقماً)</label>
-        <input type="tel" id="sub-phone2" placeholder="01xxxxxxxxx (اختياري)" maxlength="11" />
-      </div>
-      <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <button type="button" class="btn-success" onclick="submitSubscriberLogin()">تأكيد</button>
-        <button type="button" class="btn-soft" onclick="backFromSubscriber()">عودة</button>
-      </div>
-    </div>
-
-    <div id="screen-client-orders" class="panel" style="display:none;">
-      <div id="client-stats" class="stats-strip"></div>
-
-      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
-        <button type="button" class="btn-blue" onclick="showClientSubPage('departments')">الأقسام</button>
-        <button type="button" class="btn-amber" onclick="openCartView()">عربة التسوق (<span id="cart-inline-count">0</span>)</button>
-        <button type="button" class="btn-primary" onclick="showClientSubPage('activeOrders')">الطلبات النشطة</button>
-        <button type="button" class="btn-success" onclick="showClientSubPage('history')">سجل الطلبات</button>
-        <button type="button" class="btn-dark" onclick="showClientSubPage('inbox')">الهدايا والرسائل</button>
-        <button type="button" class="btn-soft" onclick="copyInviteLink()">نسخ رابط الدعوة الخاص بي</button>
+      <div class="nav-bar">
+        <button type="button" class="btn-primary" onclick="showTab('regRequests')">طلبات التسجيل</button>
+        <button type="button" class="btn-blue" onclick="showTab('users')">المستخدمين والأرصدة والحظر</button>
+        <button type="button" class="btn-amber" onclick="showTab('orders')">الطلبات وتأكيد الكاش</button>
+        <button type="button" class="btn-success" onclick="showTab('catalog')">الأقسام والمنتجات والعروض</button>
+        <button type="button" class="btn-dark" onclick="showTab('challenges')">التحديات والمهام</button>
+        <button type="button" class="btn-soft" onclick="showTab('cashAndGifts')">أرقام الكاش والهدايا والإحالات</button>
       </div>
 
-      <div id="client-sub-departments">
-        <h3 style="margin-top:0; color:#3b0764;">الأقسام</h3>
-        <div id="main-departments-grid" class="grid-3"></div>
-
-        <div id="selected-dept-panel" style="display:none; margin-top:18px;">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-            <h3 style="margin:0; color:#3b0764;" id="active-dept-title"></h3>
-            <button type="button" class="btn-soft" onclick="closeSelectedDept()">عودة لكل الأقسام</button>
+      <div id="tab-regRequests">
+        <h3 style="margin-top:0; color:#3b0764;">طلبات التسجيل المعلقة</h3>
+        <div class="grid-2">
+          <div>
+            <h4>طلبات العملاء</h4>
+            <div id="list-client-reqs"></div>
           </div>
-          <h4>الأقسام الفرعية</h4>
-          <div id="sub-departments-grid" class="grid-3" style="margin-bottom:16px;"></div>
-          <h4>الأنواع والأحجام والمنتجات والعروض (اضغط «تحديد» أو «إلغاء التحديد» أو اضغط 3 ثوانٍ على الصنف)</h4>
-          <div id="dept-items-grid" class="grid-3"></div>
+          <div>
+            <h4>طلبات المتسابقين (تحدى)</h4>
+            <div id="list-challenger-reqs"></div>
+          </div>
         </div>
       </div>
 
-      <div id="client-sub-cart" style="display:none;">
-        <h3 style="margin-top:0; color:#3b0764;">عربة التسوق</h3>
-        <div id="cart-list-box"></div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
-          <button type="button" class="btn-success" onclick="openCheckoutConfirmPage()">تأكيد</button>
-          <button type="button" class="btn-soft" onclick="showClientSubPage('departments')">عودة</button>
-        </div>
-      </div>
-
-      <div id="client-sub-checkout-confirm" style="display:none;">
-        <h3 style="margin-top:0; color:#3b0764;">تأكيد الشراء</h3>
-        <div id="checkout-items-visual" class="grid-3"></div>
-        <div class="box" style="margin-top:12px;">
-          <strong>الإجمالي: <span id="checkout-total-amount">0</span> جنيه</strong>
-        </div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button type="button" class="btn-success" onclick="openPaymentMethodsPage()">تأكيد</button>
-          <button type="button" class="btn-soft" onclick="openCartView()">عودة</button>
-        </div>
-      </div>
-
-      <div id="client-sub-payment" style="display:none;">
-        <h3 style="margin-top:0; color:#3b0764;">صفحة طرق الدفع</h3>
+      <div id="tab-users" style="display:none;">
+        <h3 style="margin-top:0; color:#3b0764;">إدارة المستخدمين والمحفظة والنقاط</h3>
         <div class="form-group">
-          <label for="payment-receiver-select">اختر رقم الكاش المحدد من الأدمن لتحويل المبلغ إليه</label>
-          <select id="payment-receiver-select"></select>
+          <input type="text" id="user-search-input" placeholder="ابحث بالاسم أو رقم الموبايل..." oninput="renderAdminView()" />
         </div>
-        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
-          <button type="button" class="btn-blue" onclick="chooseSamePhonePayment()">الدفع من نفس الرقم</button>
-          <button type="button" class="btn-amber" onclick="chooseOtherPhonePayment()">الدفع من رقم اخر</button>
-        </div>
+        <div id="list-users"></div>
 
-        <div id="same-phone-box" class="box" style="display:none; border-color:#8b5cf6;">
-          <h4 style="margin-top:0; color:#3b0764;">هل تريد تأكيد طلب الشراء</h4>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button type="button" class="btn-success" onclick="confirmSamePhoneYes()">نعم</button>
-            <button type="button" class="btn-danger" onclick="confirmSamePhoneNo()">لا</button>
+        <h3 style="margin-top:20px; color:#991b1b;">قائمة المحظورين</h3>
+        <div class="box">
+          <div class="grid-3">
+            <input type="text" id="ban-name-input" placeholder="الاسم المراد حظره (اختياري)" />
+            <input type="tel" id="ban-phone-input" placeholder="الرقم المراد حظره (01xxxxxxxxx)" maxlength="11" />
+            <button type="button" class="btn-danger" onclick="addBanEntry()">إضافة للحظر</button>
+          </div>
+        </div>
+        <div id="list-banned"></div>
+      </div>
+
+      <div id="tab-orders" style="display:none;">
+        <h3 style="margin-top:0; color:#3b0764;">الطلبات النشطة ومراجعة إيصالات الكاش</h3>
+        <div id="list-active-orders"></div>
+        <h3 style="margin-top:20px; color:#065f46;">الطلبات المكتملة</h3>
+        <div id="list-done-orders"></div>
+      </div>
+
+      <div id="tab-catalog" style="display:none;">
+        <h3 style="margin-top:0; color:#3b0764;">إدارة الأقسام الرئيسية والفرعية والمنتجات</h3>
+
+        <div class="grid-2">
+          <div class="box">
+            <h4 style="margin-top:0;">➕ إضافة قسم رئيسي</h4>
+            <div class="form-group">
+              <label>اسم القسم الرئيسي</label>
+              <input type="text" id="new-dept-name" placeholder="مثال: حلويات / صيدلية..." />
+            </div>
+            <div class="form-group">
+              <label>صورة القسم (اختياري)</label>
+              <input type="file" id="new-dept-img" accept="image/*" />
+            </div>
+            <button type="button" class="btn-success" onclick="addMainDepartment()">حفظ القسم</button>
+          </div>
+
+          <div class="box">
+            <h4 style="margin-top:0;">➕ إضافة قسم فرعي + الأنواع والأحجام</h4>
+            <div class="form-group">
+              <label>القسم الرئيسي التابع له</label>
+              <select id="sub-parent-dept"></select>
+            </div>
+            <div class="form-group">
+              <label>اسم القسم الفرعي</label>
+              <input type="text" id="new-subdept-name" placeholder="مثال: بيتزا / مشروبات..." />
+            </div>
+            <div class="form-group">
+              <label>الأنواع المتاحة (افصل بينها بفاصلة ,)</label>
+              <input type="text" id="new-subdept-types" placeholder="مثال: مارجريتا, فراخ, لحوم" />
+            </div>
+            <div class="form-group">
+              <label>الأحجام المتاحة (افصل بينها بفاصلة ,)</label>
+              <input type="text" id="new-subdept-sizes" placeholder="مثال: صغير, وسط, كبير" />
+            </div>
+            <div class="form-group">
+              <label>صورة القسم الفرعي (اختياري)</label>
+              <input type="file" id="new-subdept-img" accept="image/*" />
+            </div>
+            <button type="button" class="btn-blue" onclick="addSubDepartment()">حفظ القسم الفرعي</button>
           </div>
         </div>
 
-        <div id="other-phone-box" class="box" style="display:none;">
-          <h4 style="margin-top:0;">الدفع من رقم اخر — إرفاق صورة الإيصال</h4>
-          <div class="form-group">
-            <label for="other-payer-phone">رقم الموبايل المحوّل منه (11 رقماً)</label>
-            <input type="tel" id="other-payer-phone" placeholder="01xxxxxxxxx" maxlength="11" />
+        <div class="box">
+          <h4 style="margin-top:0;">➕ إضافة صنف / منتج / عرض</h4>
+          <div class="grid-3">
+            <div class="form-group">
+              <label>القسم الرئيسي</label>
+              <select id="prod-dept-select" onchange="populateProdSubDepts()"></select>
+            </div>
+            <div class="form-group">
+              <label>القسم الفرعي</label>
+              <select id="prod-subdept-select"></select>
+            </div>
+            <div class="form-group">
+              <label>اسم الصنف أو العرض</label>
+              <input type="text" id="prod-title-input" placeholder="اسم المنتج..." />
+            </div>
+            <div class="form-group">
+              <label>السعر (بالجنيه)</label>
+              <input type="number" id="prod-price-input" placeholder="0" />
+            </div>
+            <div class="form-group">
+              <label>أنواع خاصة بالصنف (اختياري، مفصولة بفاصلة)</label>
+              <input type="text" id="prod-types-input" placeholder="عادي, سبايسي" />
+            </div>
+            <div class="form-group">
+              <label>أحجام خاصة بالصنف (اختياري، مفصولة بفاصلة)</label>
+              <input type="text" id="prod-sizes-input" placeholder="S, M, L" />
+            </div>
           </div>
-          <input type="file" id="receipt-cam-file" accept="image/*" capture="environment" style="display:none;" onchange="handleReceiptPicked(this)" />
-          <input type="file" id="receipt-gal-file" accept="image/*" style="display:none;" onchange="handleReceiptPicked(this)" />
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button type="button" class="btn-dark" onclick="document.getElementById('receipt-cam-file').click()">📷 كاميرا</button>
-            <button type="button" class="btn-amber" onclick="document.getElementById('receipt-gal-file').click()">🖼️ استوديو</button>
+          <div class="grid-2">
+            <div class="form-group">
+              <label>صورة المنتج</label>
+              <input type="file" id="prod-img-input" accept="image/*" />
+            </div>
+            <div class="form-group" style="display:flex; align-items:center; gap:8px; padding-top:22px;">
+              <input type="checkbox" id="prod-is-offer" style="width:auto;" />
+              <label for="prod-is-offer" style="margin:0;">تمييز كـ عرض خاص</label>
+            </div>
           </div>
-          <img id="receipt-img-preview" class="thumb-sm" style="display:none;" alt="معاينة الإيصال" />
-          <div style="margin-top:12px;">
-            <button type="button" class="btn-success" onclick="submitOtherPhoneReceipt()">إرسال الإيصال</button>
+          <button type="button" class="btn-primary" onclick="addProductItem()">إضافة المنتج</button>
+        </div>
+
+        <h4>المنتجات والأقسام الحالية</h4>
+        <div id="catalog-list"></div>
+      </div>
+
+      <div id="tab-challenges" style="display:none;">
+        <h3 style="margin-top:0; color:#3b0764;">إنشاء وإدارة التحديات للمتسابقين</h3>
+        <div class="box">
+          <div class="grid-3">
+            <div class="form-group">
+              <label>عنوان التحدي / المهمة</label>
+              <input type="text" id="chal-title" placeholder="مثال: توصيل طلب سريع..." />
+            </div>
+            <div class="form-group">
+              <label>المكافأة (بالجنيه)</label>
+              <input type="number" id="chal-reward" placeholder="50" />
+            </div>
+            <div class="form-group">
+              <label>رقم العميل المرتبط (اختياري)</label>
+              <input type="tel" id="chal-buyer-phone" placeholder="01xxxxxxxxx" maxlength="11" />
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label>تفاصيل التحدي</label>
+              <textarea id="chal-details" rows="2" placeholder="اكتب تفاصيل المهمة والعنوان..."></textarea>
+            </div>
+            <div class="form-group">
+              <label>صورة مرفقة للتحدي (اختياري)</label>
+              <input type="file" id="chal-img" accept="image/*" />
+            </div>
+          </div>
+          <button type="button" class="btn-success" onclick="createChallenge()">نشر التحدي</button>
+        </div>
+        <div id="list-challenges"></div>
+      </div>
+
+      <div id="tab-cashAndGifts" style="display:none;">
+        <div class="grid-2">
+          <div class="box">
+            <h3 style="margin-top:0; color:#3b0764;">💳 أرقام الكاش المستلمة (حتى 5 أرقام)</h3>
+            <div style="display:flex; gap:8px; margin-bottom:10px;">
+              <input type="tel" id="new-cash-phone" placeholder="01xxxxxxxxx" maxlength="11" />
+              <button type="button" class="btn-success" onclick="addCashPhone()">إضافة</button>
+            </div>
+            <div id="list-cash-phones"></div>
+          </div>
+
+          <div class="box">
+            <h3 style="margin-top:0; color:#3b0764;">🎁 إرسال هدية أو رسالة</h3>
+            <div class="form-group">
+              <label>المستهدف (اتركه فارغاً لإرسالها للجميع، أو اكتب اسم المستخدم بدقة)</label>
+              <input type="text" id="gift-target-name" placeholder="اسم العميل أو المتسابق (اختياري)" />
+            </div>
+            <div class="form-group">
+              <label>عنوان الهدية / الرسالة</label>
+              <input type="text" id="gift-title" placeholder="مثال: مبروك! حصلت على مكافأة..." />
+            </div>
+            <div class="form-group">
+              <label>التفاصيل</label>
+              <textarea id="gift-details" rows="2" placeholder="تفاصيل الرسالة أو الهدية..."></textarea>
+            </div>
+            <div class="form-group">
+              <label>صورة مرفقة (اختياري)</label>
+              <input type="file" id="gift-img" accept="image/*" />
+            </div>
+            <button type="button" class="btn-primary" onclick="sendGiftOrMessage()">إرسال الآن</button>
           </div>
         </div>
 
-        <div id="payment-status-message" class="box" style="display:none;"></div>
-      </div>
-
-      <div id="client-sub-activeOrders" style="display:none;">
-        <h3 style="margin-top:0; color:#3b0764;">الطلبات النشطة</h3>
-        <div id="client-active-orders-list"></div>
-      </div>
-
-      <div id="client-sub-history" style="display:none;">
-        <h3 style="margin-top:0; color:#3b0764;">سجل الطلبات</h3>
-        <div id="client-history-list"></div>
-      </div>
-
-      <div id="client-sub-inbox" style="display:none;">
-        <h3 style="margin-top:0; color:#3b0764;">الهدايا والرسائل</h3>
-        <div id="client-inbox-list"></div>
-      </div>
-    </div>
-
-    <div id="screen-challenger-tasks" class="panel" style="display:none;">
-      <div id="challenger-stats" class="stats-strip"></div>
-
-      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
-        <button type="button" class="btn-amber" onclick="showChallengerSubPage('challenges')">صفحة التحديات</button>
-        <button type="button" class="btn-blue" onclick="showChallengerSubPage('activeTasks')">المهام النشطة</button>
-        <button type="button" class="btn-success" onclick="showChallengerSubPage('completedTasks')">المهام التي أنهيتها بنجاح</button>
-        <button type="button" class="btn-dark" onclick="showChallengerSubPage('inbox')">الهدايا والرسائل</button>
-        <button type="button" class="btn-soft" onclick="copyInviteLink()">نسخ رابط الدعوة الخاص بي</button>
-      </div>
-
-      <div id="chal-sub-challenges">
-        <h3 style="margin-top:0; color:#3b0764;">التحديات المتاحة</h3>
-        <div id="challenger-available-list"></div>
-      </div>
-
-      <div id="chal-sub-activeTasks" style="display:none;">
-        <h3 style="margin-top:0; color:#3b0764;">المهام النشطة</h3>
-        <div id="challenger-active-list"></div>
-      </div>
-
-      <div id="chal-sub-completedTasks" style="display:none;">
-        <h3 style="margin-top:0; color:#3b0764;">المهام التي أنهيتها بنجاح</h3>
-        <div id="challenger-completed-list"></div>
-      </div>
-
-      <div id="chal-sub-inbox" style="display:none;">
-        <h3 style="margin-top:0; color:#3b0764;">الهدايا والرسائل</h3>
-        <div id="challenger-inbox-list"></div>
+        <h3 style="margin-top:16px; color:#3b0764;">📊 إحصائيات الإحالات والدعوات</h3>
+        <div id="list-referrals"></div>
       </div>
     </div>
   </div>
@@ -548,10 +407,12 @@
       push,
       onValue,
       update,
+      remove,
       runTransaction
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
-    const POINT_VALUE_EGP = 33.333333333333;
+    const ADMIN_PASSWORD = "admin";
+
     const DEFAULT_DEPTS = [
       "كتابة وتلخيص",
       "مطعم",
@@ -576,15 +437,7 @@
     const app = initializeApp(firebaseConfig);
     const db = getDatabase(app);
 
-    let pendingRole = "client";
-    let currentUser = JSON.parse(localStorage.getItem("engz_user_session_v2") || "null");
-    let activeDeptName = "";
-    let activeSubDeptName = "";
-    let cart = JSON.parse(localStorage.getItem("engz_cart_v2") || "[]");
-    let receiptImageData = "";
-    const selectedVariants = {};
-    const longPressTimers = {};
-    const challengerProofImgs = {};
+    let currentTab = "regRequests";
     let renderRAF = null;
 
     const dbState = {
@@ -598,13 +451,8 @@
       products: {},
       cashPhones: [],
       orders: {},
-      userOrderHistory: {},
-      challengerHistory: {},
-      challengersStats: {},
-      clientActivity: {},
       challenges: {},
       gifts: {},
-      userMessages: {},
       referrals: {}
     };
 
@@ -637,338 +485,63 @@
       );
     }
 
-    function notifyUser(msg, type = "info") {
-      const el = document.getElementById("user-notice");
+    function notifyAdmin(msg, type = "info") {
+      const el = document.getElementById("admin-notice");
       if (!el) return;
       el.style.display = "block";
       el.className = "notice" + (type === "error" ? " error" : type === "success" ? " success" : "");
       el.textContent = msg;
     }
 
+    function readFileAsDataURL(fileInput) {
+      return new Promise((resolve) => {
+        const file = fileInput && fileInput.files && fileInput.files[0];
+        if (!file) return resolve("");
+        const reader = new FileReader();
+        reader.onload = (e) => resolve(e.target.result || "");
+        reader.onerror = () => resolve("");
+        reader.readAsDataURL(file);
+      });
+    }
+
     function scheduleRender() {
       if (renderRAF) return;
       renderRAF = requestAnimationFrame(() => {
         renderRAF = null;
-        renderCurrentView();
+        renderAdminView();
       });
     }
 
-    function saveUserSession(u) {
-      currentUser = u;
-      if (u) {
-        localStorage.setItem("engz_user_session_v2", JSON.stringify(u));
+    window.adminLogin = function () {
+      const val = document.getElementById("admin-pass-input").value;
+      if (val === ADMIN_PASSWORD) {
+        sessionStorage.setItem("engz_admin_auth", "1");
+        document.getElementById("admin-login-wrap").style.display = "none";
+        document.getElementById("admin-main-wrap").style.display = "block";
+        renderAdminView();
       } else {
-        localStorage.removeItem("engz_user_session_v2");
+        document.getElementById("login-err").style.display = "block";
       }
+    };
+
+    window.adminLogout = function () {
+      sessionStorage.removeItem("engz_admin_auth");
+      document.getElementById("admin-main-wrap").style.display = "none";
+      document.getElementById("admin-login-wrap").style.display = "block";
+    };
+
+    if (sessionStorage.getItem("engz_admin_auth") === "1") {
+      document.getElementById("admin-login-wrap").style.display = "none";
+      document.getElementById("admin-main-wrap").style.display = "block";
     }
 
-    function saveCart() {
-      localStorage.setItem("engz_cart_v2", JSON.stringify(cart));
-      const c = String(cart.length);
-      const fab = document.getElementById("cart-fab");
-      const fabCount = document.getElementById("cart-fab-count");
-      const inlineCount = document.getElementById("cart-inline-count");
-      if (fabCount) fabCount.textContent = c;
-      if (inlineCount) inlineCount.textContent = c;
-      if (fab) {
-        fab.style.display = currentUser && currentUser.role === "client" && cart.length > 0 ? "block" : "none";
-      }
-    }
-
-    function startSplash30Seconds() {
-      const totalSeconds = 30;
-      const totalMs = totalSeconds * 1000;
-      const startedAt = Date.now();
-      const cdEl = document.getElementById("splash-countdown");
-      const fillEl = document.getElementById("splash-progress-fill");
-      const lblEl = document.getElementById("splash-progress-label");
-
-      const interval = setInterval(() => {
-        const elapsed = Date.now() - startedAt;
-        const clamped = Math.min(totalMs, elapsed);
-        const pct = Math.min(100, Math.round((clamped / totalMs) * 100));
-        const rem = Math.max(0, totalSeconds - Math.floor(clamped / 1000));
-
-        if (cdEl) cdEl.textContent = String(rem);
-        if (fillEl) fillEl.style.width = `${pct}%`;
-        if (lblEl) lblEl.textContent = `${pct}%`;
-
-        if (clamped >= totalMs) {
-          clearInterval(interval);
-          if (cdEl) cdEl.textContent = "0";
-          if (fillEl) fillEl.style.width = "100%";
-          if (lblEl) lblEl.textContent = "100%";
-          document.getElementById("splash-screen").style.display = "none";
-          document.getElementById("main-wrap").style.display = "block";
-          routeAfterSplash();
-        }
-      }, 200);
-    }
-
-    function hideAllPanels() {
-      [
-        "screen-choice",
-        "screen-client-entry",
-        "screen-challenger-entry",
-        "screen-register",
-        "screen-subscriber",
-        "screen-client-orders",
-        "screen-challenger-tasks"
-      ].forEach((id) => {
-        const el = document.getElementById(id);
-        if (el) el.style.display = "none";
+    window.showTab = function (tab) {
+      currentTab = tab;
+      ["regRequests", "users", "orders", "catalog", "challenges", "cashAndGifts"].forEach((t) => {
+        const el = document.getElementById(`tab-${t}`);
+        if (el) el.style.display = t === tab ? "block" : "none";
       });
-    }
-
-    function routeAfterSplash() {
-      const params = new URLSearchParams(window.location.search);
-      const refCode = params.get("ref");
-      if (refCode) {
-        localStorage.setItem("engz_invited_by_v2", refCode);
-      }
-
-      if (currentUser && currentUser.id && dbState.users[currentUser.id]) {
-        const live = { id: currentUser.id, ...dbState.users[currentUser.id] };
-        currentUser = live;
-        saveUserSession(live);
-        if (live.role === "challenger" && live.status === "approved") {
-          openChallengerTasksScreen();
-          return;
-        }
-        if (live.role === "client" && live.status === "approved") {
-          openClientOrdersScreen();
-          return;
-        }
-      }
-      window.goToChoiceScreen();
-    }
-
-    window.goToChoiceScreen = function () {
-      hideAllPanels();
-      document.getElementById("screen-choice").style.display = "block";
-      document.getElementById("header-sub").textContent = "صفحة الاختيار";
-      saveCart();
-    };
-
-    window.chooseRole = function (role) {
-      pendingRole = role === "challenger" ? "challenger" : "client";
-      hideAllPanels();
-      if (pendingRole === "client") {
-        document.getElementById("screen-client-entry").style.display = "block";
-        document.getElementById("header-sub").textContent = "صفحة العميل";
-      } else {
-        document.getElementById("screen-challenger-entry").style.display = "block";
-        document.getElementById("header-sub").textContent = "صفحة تسجيل المتسابق";
-      }
-    };
-
-    window.openRegistrationView = function (role) {
-      pendingRole = role;
-      hideAllPanels();
-      document.getElementById("screen-register").style.display = "block";
-      document.getElementById("register-heading").textContent =
-        role === "challenger" ? "تسجيل متسابق جديد" : "تسجيل عميل جديد";
-      document.getElementById("reg-status-box").style.display = "none";
-    };
-
-    window.backFromRegister = function () {
-      window.chooseRole(pendingRole);
-    };
-
-    window.openSubscriberView = function (role) {
-      pendingRole = role;
-      hideAllPanels();
-      document.getElementById("screen-subscriber").style.display = "block";
-      document.getElementById("subscriber-heading").textContent =
-        role === "challenger" ? "دخول مشترك (متسابق)" : "دخول مشترك (عميل)";
-    };
-
-    window.backFromSubscriber = function () {
-      window.chooseRole(pendingRole);
-    };
-
-    window.resetSession = function () {
-      saveUserSession(null);
-      window.goToChoiceScreen();
-    };
-
-    function isUserBanned(name, phone) {
-      const n = String(name || "").trim().toLowerCase();
-      const p = String(phone || "").trim();
-      return Object.values(dbState.banned || {}).some((b) => {
-        const bn = String(b.name || "").trim().toLowerCase();
-        const bp = String(b.phone || "").trim();
-        return (n && bn && n === bn) || (p && bp && p === bp);
-      });
-    }
-
-    function isNameTakenByAnother(name, excludePhone = "") {
-      const n = String(name || "").trim().toLowerCase();
-      return Object.values(dbState.users || {}).some((u) => {
-        const un = String(u.name || "").trim().toLowerCase();
-        const up = String(u.phone || "").trim();
-        return un === n && up !== String(excludePhone || "").trim();
-      });
-    }
-
-    async function recordReferralInvite(inviterKey, invitedUserId, invitedName) {
-      if (!inviterKey) return;
-      const cleanInviter = sKey(inviterKey);
-      await push(ref(db, `referrals/${cleanInviter}/invitedUsers`), {
-        invitedUserId,
-        invitedName,
-        joinedAt: Date.now(),
-        firstOrderOrTaskDone: false,
-        totalValue: 0
-      });
-      await runTransaction(ref(db, `referrals/${cleanInviter}/summary`), (curr) => {
-        const prev = curr || { invitedCount: 0, activeConversions: 0, totalVolume: 0 };
-        return {
-          ...prev,
-          invitedCount: (Number(prev.invitedCount) || 0) + 1
-        };
-      });
-    }
-
-    window.submitRegistrationRequest = async function () {
-      const name = document.getElementById("reg-name").value.trim();
-      const phone = document.getElementById("reg-phone").value.trim();
-
-      if (!name) return notifyUser("اكتب الاسم أولاً.", "error");
-      if (!isEgyptMobile(phone)) return notifyUser("أدخل رقم موبايل صحيح يعمل في مصر (11 رقماً يبدأ بـ 01).", "error");
-      if (isUserBanned(name, phone)) return notifyUser("هذا الاسم أو الرقم محظور من الدخول.", "error");
-      if (isNameTakenByAnother(name, phone)) return notifyUser("هذا الاسم مستخدم بالفعل، اختر اسماً فريداً.", "error");
-
-      const reqPath = pendingRole === "challenger" ? "challengerRegRequests" : "clientRegRequests";
-      const inviter = localStorage.getItem("engz_invited_by_v2") || "";
-
-      await push(ref(db, reqPath), {
-        name,
-        phone,
-        role: pendingRole,
-        status: "pending",
-        invitedBy: inviter,
-        createdAt: Date.now(),
-        dateText: new Date().toLocaleString("ar-EG")
-      });
-
-      const uRef = push(ref(db, "users"));
-      const newUser = {
-        name,
-        phone,
-        role: pendingRole,
-        status: "pending",
-        wallet: 0,
-        points: 0,
-        invitedBy: inviter,
-        createdAt: Date.now()
-      };
-      await set(uRef, newUser);
-      await recordReferralInvite(inviter, uRef.key, name);
-
-      currentUser = { id: uRef.key, ...newUser };
-      saveUserSession(currentUser);
-
-      const box = document.getElementById("reg-status-box");
-      box.style.display = "block";
-      box.textContent = "طلب التسجيل الذى ارسلته قيد المراجعه";
-      notifyUser("طلب التسجيل الذى ارسلته قيد المراجعه", "success");
-    };
-
-    window.submitSubscriberLogin = async function () {
-      const name = document.getElementById("sub-name").value.trim();
-      const phone1 = document.getElementById("sub-phone1").value.trim();
-      const phone2 = document.getElementById("sub-phone2").value.trim();
-
-      if (!name) return notifyUser("اختر اسماً غير مكرر.", "error");
-      if (!isEgyptMobile(phone1)) return notifyUser("أدخل رقم تلفون صالح للعمل في مصر (11 رقماً).", "error");
-      if (phone2 && !isEgyptMobile(phone2)) return notifyUser("رقم الموبايل الثاني غير صالح للعمل في مصر.", "error");
-      if (isUserBanned(name, phone1) || (phone2 && isUserBanned(name, phone2))) {
-        return notifyUser("هذا الحساب أو الرقم محظور.", "error");
-      }
-      if (isNameTakenByAnother(name, phone1)) {
-        return notifyUser("هذا الاسم مكرر، اختر اسماً غير مكرر.", "error");
-      }
-
-      const existingEntry = Object.entries(dbState.users || {}).find(
-        ([, u]) => String(u.name || "").trim().toLowerCase() === name.toLowerCase()
-      );
-
-      if (existingEntry) {
-        const [uid, u] = existingEntry;
-        const linkedPhones = [...new Set([u.phone, phone1, phone2].filter(Boolean))];
-        await update(ref(db, `users/${uid}`), {
-          phone: phone1,
-          linkedPhones,
-          role: pendingRole,
-          status: "approved"
-        });
-        currentUser = { id: uid, ...u, phone: phone1, linkedPhones, role: pendingRole, status: "approved" };
-      } else {
-        const uRef = push(ref(db, "users"));
-        const linkedPhones = [...new Set([phone1, phone2].filter(Boolean))];
-        const newSub = {
-          name,
-          phone: phone1,
-          linkedPhones,
-          role: pendingRole,
-          status: "approved",
-          wallet: 0,
-          points: 0,
-          createdAt: Date.now()
-        };
-        await set(uRef, newSub);
-        currentUser = { id: uRef.key, ...newSub };
-      }
-
-      saveUserSession(currentUser);
-      if (pendingRole === "challenger") {
-        openChallengerTasksScreen();
-      } else {
-        openClientOrdersScreen();
-      }
-    };
-
-    function openClientOrdersScreen() {
-      hideAllPanels();
-      document.getElementById("screen-client-orders").style.display = "block";
-      document.getElementById("header-sub").textContent = `عميل: ${currentUser?.name || ""}`;
-      showClientSubPage("departments");
-      saveCart();
-    }
-
-    function openChallengerTasksScreen() {
-      hideAllPanels();
-      document.getElementById("screen-challenger-tasks").style.display = "block";
-      document.getElementById("header-sub").textContent = `متسابق (تحدى): ${currentUser?.name || ""}`;
-      showChallengerSubPage("challenges");
-      saveCart();
-    }
-
-    window.showClientSubPage = function (sub) {
-      ["departments", "cart", "checkout-confirm", "payment", "activeOrders", "history", "inbox"].forEach((k) => {
-        const el = document.getElementById(`client-sub-${k}`);
-        if (el) el.style.display = k === sub ? "block" : "none";
-      });
-      renderCurrentView();
-    };
-
-    window.showChallengerSubPage = function (sub) {
-      ["challenges", "activeTasks", "completedTasks", "inbox"].forEach((k) => {
-        const el = document.getElementById(`chal-sub-${k}`);
-        if (el) el.style.display = k === sub ? "block" : "none";
-      });
-      renderCurrentView();
-    };
-
-    window.copyInviteLink = function () {
-      if (!currentUser?.id) return;
-      const base = window.location.href.split("?")[0];
-      const link = `${base}?ref=${encodeURIComponent(currentUser.id)}`;
-      if (navigator.clipboard) {
-        navigator.clipboard.writeText(link).catch(() => {});
-      }
-      notifyUser(`رابط الدعوة الخاص بك: ${link}`, "success");
+      renderAdminView();
     };
 
     function getAllDepartments() {
@@ -976,367 +549,76 @@
       return [...new Set([...DEFAULT_DEPTS, ...extra])];
     }
 
-    function getSubDepartmentsList(deptName) {
-      const mapA = dbState.subDepartments?.[deptName] || {};
-      const mapB = dbState.subDepartments?.[sKey(deptName)] || {};
-      const merged = Object.assign({}, mapB, mapA);
-      return Object.values(merged)
-        .map((v) => (typeof v === "object" && v ? {
-          name: v.name || "",
-          image: v.image || "",
-          types: Array.isArray(v.types) ? v.types : [],
-          sizes: Array.isArray(v.sizes) ? v.sizes : []
-        } : null))
-        .filter((x) => x && x.name);
-    }
+    window.handleRegDecision = async function (reqType, reqId, decision) {
+      const map = reqType === "challenger" ? dbState.challengerRegRequests : dbState.clientRegRequests;
+      const reqObj = map?.[reqId];
+      if (!reqObj) return;
 
-    function getDeptProductsMap(deptName) {
-      return Object.assign(
-        {},
-        dbState.products?.[sKey(deptName)] || {},
-        dbState.products?.[deptName] || {}
+      const path = reqType === "challenger" ? `challengerRegRequests/${reqId}` : `clientRegRequests/${reqId}`;
+      await update(ref(db, path), { status: decision });
+
+      const userEntry = Object.entries(dbState.users || {}).find(
+        ([, u]) =>
+          String(u.name || "").trim().toLowerCase() === String(reqObj.name || "").trim().toLowerCase() &&
+          String(u.phone || "").trim() === String(reqObj.phone || "").trim()
       );
-    }
-
-    window.openDepartmentView = function (deptName) {
-      activeDeptName = deptName;
-      activeSubDeptName = "";
-      document.getElementById("selected-dept-panel").style.display = "block";
-      document.getElementById("active-dept-title").textContent = `قسم: ${deptName}`;
-      renderDepartmentDetails();
-    };
-
-    window.closeSelectedDept = function () {
-      activeDeptName = "";
-      activeSubDeptName = "";
-      document.getElementById("selected-dept-panel").style.display = "none";
-    };
-
-    window.selectSubDepartment = function (subName) {
-      activeSubDeptName = subName || "";
-      renderDepartmentDetails();
-    };
-
-    function isItemSelectedInCart(dept, itemId) {
-      return cart.some((x) => x.dept === dept && x.id === itemId);
-    }
-
-    window.setItemVariantChoice = function (dept, itemId, kind, val) {
-      const key = `${dept}__${itemId}`;
-      if (!selectedVariants[key]) selectedVariants[key] = { itemType: "", itemSize: "" };
-      selectedVariants[key][kind] = val;
-    };
-
-    window.toggleSelectItem = function (dept, itemId) {
-      const rawMap = getDeptProductsMap(dept);
-      const prod = rawMap?.[itemId];
-      if (!prod) return;
-      const key = `${dept}__${itemId}`;
-      const chosen = selectedVariants[key] || {
-        itemType: prod.itemType || (prod.availableTypes?.[0] || ""),
-        itemSize: prod.itemSize || (prod.availableSizes?.[0] || "")
-      };
-
-      const idx = cart.findIndex((x) => x.dept === dept && x.id === itemId);
-      if (idx >= 0) {
-        cart.splice(idx, 1);
-        notifyUser(`تم إلغاء تحديد (${prod.title})`, "info");
-      } else {
-        cart.push({
-          id: itemId,
-          dept,
-          subDept: prod.subDept || "",
-          itemType: chosen.itemType || "",
-          itemSize: chosen.itemSize || "",
-          title: prod.title || "صنف",
-          price: Number(prod.price) || 0,
-          image: prod.image || "",
-          isOffer: Boolean(prod.isOffer)
-        });
-        notifyUser(`تم تحديد (${prod.title}) وإضافته إلى عربة التسوق`, "success");
+      if (userEntry) {
+        await update(ref(db, `users/${userEntry[0]}`), { status: decision });
       }
-      saveCart();
-      renderDepartmentDetails();
-      const cartSub = document.getElementById("client-sub-cart");
-      if (cartSub && cartSub.style.display !== "none") {
-        window.openCartView();
-      }
+      notifyAdmin(decision === "approved" ? `تم قبول (${reqObj.name})` : `تم رفض (${reqObj.name})`, decision === "approved" ? "success" : "error");
     };
 
-    window.startLongPress3s = function (dept, itemId) {
-      clearTimeout(longPressTimers[`${dept}_${itemId}`]);
-      longPressTimers[`${dept}_${itemId}`] = setTimeout(() => {
-        window.toggleSelectItem(dept, itemId);
-      }, 3000);
+    window.updateUserBalance = async function (uid) {
+      const wVal = Number(document.getElementById(`wallet-${uid}`).value);
+      const pVal = Number(document.getElementById(`points-${uid}`).value);
+      if (Number.isNaN(wVal) || Number.isNaN(pVal)) return notifyAdmin("أدخل أرقاماً صحيحة.", "error");
+      await update(ref(db, `users/${uid}`), {
+        wallet: Number(wVal.toFixed(2)),
+        points: Number(pVal.toFixed(2))
+      });
+      notifyAdmin("تم تحديث الرصيد والنقاط بنجاح.", "success");
     };
 
-    window.cancelLongPress3s = function (dept, itemId) {
-      clearTimeout(longPressTimers[`${dept}_${itemId}`]);
+    window.toggleUserStatus = async function (uid, newStatus) {
+      await update(ref(db, `users/${uid}`), { status: newStatus });
+      notifyAdmin("تم تحديث حالة المستخدم.", "success");
     };
 
-    function renderDepartmentDetails() {
-      if (!activeDeptName) return;
-      const subs = getSubDepartmentsList(activeDeptName);
-      document.getElementById("sub-departments-grid").innerHTML = subs.length
-        ? `
-          <div class="box ${!activeSubDeptName ? "selected-item" : ""}" style="cursor:pointer;" onclick="selectSubDepartment('')">
-            <div style="font-weight:bold; font-size:16px;">الكل (${esc(activeDeptName)})</div>
-          </div>
-        ` + subs.map((s) => `
-          <div class="box ${activeSubDeptName === s.name ? "selected-item" : ""}" style="cursor:pointer;" onclick="selectSubDepartment('${esc(s.name)}')">
-            ${s.image ? `<img src="${s.image}" class="card-img" alt="${esc(s.name)}" />` : ""}
-            <div style="font-weight:bold; font-size:16px; margin-top:6px;">${esc(s.name)}</div>
-            ${s.types.length ? `<div style="margin-top:4px;">${s.types.map((t) => `<span class="chip">${esc(t)}</span>`).join("")}</div>` : ""}
-            ${s.sizes.length ? `<div style="margin-top:4px;">${s.sizes.map((z) => `<span class="chip">${esc(z)}</span>`).join("")}</div>` : ""}
-          </div>
-        `).join("")
-        : `<div class="box">لا توجد أقسام فرعية مضافة لهذا القسم حالياً.</div>`;
-
-      const rawItems = getDeptProductsMap(activeDeptName);
-      const items = Object.entries(rawItems)
-        .map(([id, it]) => ({ id, ...it }))
-        .filter((it) => !activeSubDeptName || it.subDept === activeSubDeptName);
-
-      document.getElementById("dept-items-grid").innerHTML = items.length
-        ? items.map((it) => {
-            const sel = isItemSelectedInCart(activeDeptName, it.id);
-            const subObj = subs.find((s) => s.name === it.subDept);
-            const types = [...new Set([...(subObj?.types || []), ...(it.availableTypes || []), it.itemType].filter(Boolean))];
-            const sizes = [...new Set([...(subObj?.sizes || []), ...(it.availableSizes || []), it.itemSize].filter(Boolean))];
-            const vKey = `${activeDeptName}__${it.id}`;
-            if (!selectedVariants[vKey]) {
-              selectedVariants[vKey] = {
-                itemType: it.itemType || types[0] || "",
-                itemSize: it.itemSize || sizes[0] || ""
-              };
-            }
-            const curV = selectedVariants[vKey];
-
-            return `
-              <div class="box ${sel ? "selected-item" : ""}"
-                   onpointerdown="startLongPress3s('${esc(activeDeptName)}', '${esc(it.id)}')"
-                   onpointerup="cancelLongPress3s('${esc(activeDeptName)}', '${esc(it.id)}')"
-                   onpointerleave="cancelLongPress3s('${esc(activeDeptName)}', '${esc(it.id)}')">
-                ${it.image ? `<img src="${it.image}" class="card-img" alt="${esc(it.title)}" />` : ""}
-                <div style="font-weight:bold; font-size:15px; margin-top:6px;">${esc(it.title)}</div>
-                ${it.subDept ? `<div style="font-size:12px; color:#64748b;">${esc(it.subDept)}</div>` : ""}
-                ${types.length ? `
-                  <div style="margin-top:6px;">
-                    <label style="font-size:12px;">النوع:</label>
-                    <select onchange="setItemVariantChoice('${esc(activeDeptName)}', '${esc(it.id)}', 'itemType', this.value)">
-                      ${types.map((t) => `<option value="${esc(t)}" ${curV.itemType === t ? "selected" : ""}>${esc(t)}</option>`).join("")}
-                    </select>
-                  </div>
-                ` : ""}
-                ${sizes.length ? `
-                  <div style="margin-top:6px;">
-                    <label style="font-size:12px;">الحجم:</label>
-                    <select onchange="setItemVariantChoice('${esc(activeDeptName)}', '${esc(it.id)}', 'itemSize', this.value)">
-                      ${sizes.map((z) => `<option value="${esc(z)}" ${curV.itemSize === z ? "selected" : ""}>${esc(z)}</option>`).join("")}
-                    </select>
-                  </div>
-                ` : ""}
-                <div class="price-badge">${Number(it.price) || 0} جنيه</div>
-                <div style="margin-top:8px;">
-                  <button type="button" class="${sel ? "btn-danger" : "btn-success"}" onclick="toggleSelectItem('${esc(activeDeptName)}', '${esc(it.id)}')">
-                    ${sel ? "إلغاء التحديد" : "تحديد"}
-                  </button>
-                </div>
-              </div>
-            `;
-          }).join("")
-        : `<div class="box">لا توجد أصناف أو عروض في هذا القسم حالياً.</div>`;
-    }
-
-    window.openCartView = function () {
-      const box = document.getElementById("cart-list-box");
-      box.innerHTML = cart.length
-        ? cart.map((x, idx) => {
-            const extra = [x.itemType, x.itemSize].filter(Boolean).join(" • ");
-            return `
-              <div class="box" style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-                <div>
-                  <strong>${esc(x.title)}</strong> (${esc(x.dept)}${x.subDept ? " / " + esc(x.subDept) : ""})
-                  ${extra ? `<span style="font-size:12px; color:#581c87;"> [${esc(extra)}]</span>` : ""} •
-                  <strong>${Number(x.price) || 0} جنيه</strong>
-                </div>
-                <button type="button" class="btn-danger" onclick="removeCartItem(${idx})">إلغاء التحديد</button>
-              </div>
-            `;
-          }).join("")
-        : `<div class="box">عربة التسوق فارغة.</div>`;
-      window.showClientSubPage("cart");
+    window.banUserDirect = async function (uid) {
+      const u = dbState.users?.[uid];
+      if (!u) return;
+      await push(ref(db, "banned"), { name: u.name || "", phone: u.phone || "", createdAt: Date.now() });
+      await update(ref(db, `users/${uid}`), { status: "rejected" });
+      notifyAdmin(`تم حظر (${u.name}).`, "error");
     };
 
-    window.removeCartItem = function (idx) {
-      cart.splice(idx, 1);
-      saveCart();
-      window.openCartView();
-      renderDepartmentDetails();
+    window.addBanEntry = async function () {
+      const name = document.getElementById("ban-name-input").value.trim();
+      const phone = document.getElementById("ban-phone-input").value.trim();
+      if (!name && !phone) return notifyAdmin("اكتب الاسم أو الرقم للحظر.", "error");
+      await push(ref(db, "banned"), { name, phone, createdAt: Date.now() });
+      document.getElementById("ban-name-input").value = "";
+      document.getElementById("ban-phone-input").value = "";
+      notifyAdmin("تمت الإضافة إلى قائمة الحظر.", "success");
     };
 
-    window.openCheckoutConfirmPage = function () {
-      if (!cart.length) return notifyUser("اختر أصنافاً أولاً.", "error");
-      const total = cart.reduce((s, x) => s + (Number(x.price) || 0), 0);
-      document.getElementById("checkout-total-amount").textContent = String(total);
-      document.getElementById("checkout-items-visual").innerHTML = cart.map((x) => {
-        const extra = [x.itemType, x.itemSize].filter(Boolean).join(" • ");
-        return `
-          <div class="box" style="margin-bottom:0;">
-            ${x.image ? `<img src="${x.image}" class="card-img" alt="${esc(x.title)}" />` : ""}
-            <div style="font-weight:bold; margin-top:6px;">${esc(x.title)}</div>
-            ${extra ? `<div style="font-size:12px; color:#581c87;">${esc(extra)}</div>` : ""}
-            <div class="price-badge">${Number(x.price) || 0} جنيه</div>
-          </div>
-        `;
-      }).join("");
-      window.showClientSubPage("checkout-confirm");
+    window.removeBanEntry = async function (banId) {
+      await remove(ref(db, `banned/${banId}`));
+      notifyAdmin("تم رفع الحظر.", "success");
     };
 
-    window.openPaymentMethodsPage = function () {
-      const sel = document.getElementById("payment-receiver-select");
-      const phones = Array.isArray(dbState.cashPhones) ? dbState.cashPhones.slice(0, 5) : [];
-      sel.innerHTML = phones.length
-        ? phones.map((p) => `<option value="${esc(p)}">${esc(p)}</option>`).join("")
-        : `<option value="">لا توجد أرقام محددة من الأدمن</option>`;
-      document.getElementById("same-phone-box").style.display = "none";
-      document.getElementById("other-phone-box").style.display = "none";
-      document.getElementById("payment-status-message").style.display = "none";
-      window.showClientSubPage("payment");
-    };
-
-    window.chooseSamePhonePayment = function () {
-      document.getElementById("same-phone-box").style.display = "block";
-      document.getElementById("other-phone-box").style.display = "none";
-    };
-
-    window.chooseOtherPhonePayment = function () {
-      document.getElementById("other-phone-box").style.display = "block";
-      document.getElementById("same-phone-box").style.display = "none";
-    };
-
-    window.confirmSamePhoneNo = function () {
-      document.getElementById("same-phone-box").style.display = "none";
-      window.showClientSubPage("departments");
-    };
-
-    async function markInviterFirstConversion(buyerId, amount) {
-      const uid = currentUser?.id;
-      if (!uid) return;
-      for (const [invKey, refData] of Object.entries(dbState.referrals || {})) {
-        const invitedMap = refData?.invitedUsers || {};
-        for (const [k, item] of Object.entries(invitedMap)) {
-          if (item.invitedUserId === uid) {
-            const firstTime = !item.firstOrderOrTaskDone;
-            await update(ref(db, `referrals/${invKey}/invitedUsers/${k}`), {
-              firstOrderOrTaskDone: true,
-              totalValue: (Number(item.totalValue) || 0) + Number(amount || 0)
-            });
-            await runTransaction(ref(db, `referrals/${invKey}/summary`), (curr) => {
-              const prev = curr || { invitedCount: 0, activeConversions: 0, totalVolume: 0 };
-              return {
-                ...prev,
-                activeConversions: (Number(prev.activeConversions) || 0) + (firstTime ? 1 : 0),
-                totalVolume: Number(((Number(prev.totalVolume) || 0) + Number(amount || 0)).toFixed(2))
-              };
-            });
-          }
-        }
-      }
-    }
-
-    window.confirmSamePhoneYes = async function () {
-      if (!cart.length) return notifyUser("السلة فارغة.", "error");
-      const receiverPhone = document.getElementById("payment-receiver-select").value;
-      if (!receiverPhone) return notifyUser("اختر رقم الكاش المحدد من الأدمن.", "error");
-
-      const total = cart.reduce((s, x) => s + (Number(x.price) || 0), 0);
-      const uid = currentUser?.id || "";
-
-      if (uid && dbState.users[uid]) {
-        const curWallet = Number(dbState.users[uid].wallet) || 0;
-        if (curWallet < total) {
-          return notifyUser("رصيدك الحالي لا يكفي لإتمام الدفع من نفس الرقم.", "error");
-        }
-        await runTransaction(ref(db, `users/${uid}/wallet`), (w) => Number(((Number(w) || 0) - total).toFixed(2)));
-      }
-
-      const orderRef = push(ref(db, "orders"));
-      await set(orderRef, {
-        buyerId: uid,
-        buyerName: currentUser?.name || "عميل",
-        buyerPhone: currentUser?.phone || "",
-        payerPhone: currentUser?.phone || "",
-        cashReceiverPhone: receiverPhone,
-        paymentMethod: "same_phone",
-        items: cart,
-        totalAmount: total,
+    window.confirmOrderPayment = async function (orderId) {
+      const ord = dbState.orders?.[orderId];
+      if (!ord) return;
+      await update(ref(db, `orders/${orderId}`), {
         paymentConfirmed: true,
         paymentStatus: "confirmed",
-        status: "جارى تنفيذ طلبك",
-        createdAt: Date.now()
+        status: "جارى تنفيذ طلبك"
       });
-
-      await markInviterFirstConversion(uid, total);
-      cart = [];
-      saveCart();
-
-      const msgBox = document.getElementById("payment-status-message");
-      msgBox.style.display = "block";
-      msgBox.innerHTML = `
-        <div><strong>تم تحويل المبلغ (${total} جنيه) إلى الرقم (${esc(receiverPhone)}) — جارى تنفيذ طلبك</strong></div>
-        <div style="margin-top:8px;">
-          <button type="button" class="btn-blue" onclick="showClientSubPage('departments')">العودة إلى الأقسام</button>
-        </div>
-      `;
+      notifyAdmin("تم تأكيد استلام الكاش وتحويل الطلب إلى (جارى تنفيذ طلبك).", "success");
     };
 
-    window.handleReceiptPicked = function (inputEl) {
-      const file = inputEl.files && inputEl.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function (ev) {
-        receiptImageData = ev.target.result;
-        const img = document.getElementById("receipt-img-preview");
-        img.src = receiptImageData;
-        img.style.display = "block";
-      };
-      reader.readAsDataURL(file);
-    };
-
-    window.submitOtherPhoneReceipt = async function () {
-      if (!cart.length) return notifyUser("السلة فارغة.", "error");
-      const payerPhone = document.getElementById("other-payer-phone").value.trim();
-      const receiverPhone = document.getElementById("payment-receiver-select").value;
-      if (!isEgyptMobile(payerPhone)) return notifyUser("أدخل رقم الموبايل المحوّل منه بشكل صحيح (11 رقماً).", "error");
-      if (!receiptImageData) return notifyUser("التقط أو اختر صورة الإيصال أولاً.", "error");
-
-      const total = cart.reduce((s, x) => s + (Number(x.price) || 0), 0);
-      const uid = currentUser?.id || "";
-
-      await push(ref(db, "orders"), {
-        buyerId: uid,
-        buyerName: currentUser?.name || "عميل",
-        buyerPhone: currentUser?.phone || payerPhone,
-        payerPhone,
-        cashReceiverPhone: receiverPhone,
-        paymentMethod: "other_phone",
-        items: cart,
-        totalAmount: total,
-        receiptImage: receiptImageData,
-        paymentConfirmed: false,
-        paymentStatus: "pending",
-        status: "بانتظار تأكيد استلام الكاش",
-        createdAt: Date.now()
-      });
-
-      cart = [];
-      receiptImageData = "";
-      saveCart();
-      notifyUser("تم إرسال الإيصال والطلب للأدمن.", "success");
-    };
-
-    window.finishActiveOrderOnReceipt = async function (orderId) {
+    window.adminCompleteOrder = async function (orderId) {
       const ord = dbState.orders?.[orderId];
       if (!ord) return;
       const now = Date.now();
@@ -1369,298 +651,381 @@
       }
       if (ord.assignedChallengerId) {
         await set(ref(db, `challengerHistory/${sKey(ord.assignedChallengerId)}/${orderId}`), rec);
+        await runTransaction(ref(db, `challengersStats/${sKey(ord.assignedChallengerId)}`), (curr) => {
+          const prev = curr || { completedCount: 0, totalEarned: 0 };
+          return {
+            completedCount: (Number(prev.completedCount) || 0) + 1,
+            totalEarned: Number(((Number(prev.totalEarned) || 0) + (Number(ord.totalAmount) || 0)).toFixed(2))
+          };
+        });
       }
-      notifyUser("تم إنهاء الطلب عند التوصيل والاستلام ونقله إلى السجل.", "success");
+      notifyAdmin("تم إنهاء الطلب ونقله للسجل.", "success");
     };
 
-    window.acceptChallengeTask = async function (chalId) {
-      if (!currentUser?.id) return;
-      const chal = dbState.challenges?.[chalId];
-      if (!chal || chal.completed || chal.acceptedById) return;
-
-      const myActive = Object.values(dbState.orders || {}).some(
-        (o) => o.assignedChallengerId === currentUser.id && !isDoneOrder(o)
-      );
-      if (myActive) {
-        return notifyUser("يمكنك اختيار مهمة واحدة فقط حتى يتم تأكيد انتهاء العمليه.", "error");
+    window.addMainDepartment = async function () {
+      const name = document.getElementById("new-dept-name").value.trim();
+      if (!name) return notifyAdmin("اكتب اسم القسم الرئيسي.", "error");
+      const imgData = await readFileAsDataURL(document.getElementById("new-dept-img"));
+      const current = Array.isArray(dbState.departments) ? dbState.departments : [];
+      if (!current.includes(name) && !DEFAULT_DEPTS.includes(name)) {
+        await set(ref(db, "departments"), [...current, name]);
       }
+      if (imgData) {
+        await set(ref(db, `departmentsMeta/${sKey(name)}`), { name, image: imgData });
+      }
+      document.getElementById("new-dept-name").value = "";
+      document.getElementById("new-dept-img").value = "";
+      notifyAdmin(`تم حفظ القسم (${name}).`, "success");
+    };
 
+    window.addSubDepartment = async function () {
+      const parentDept = document.getElementById("sub-parent-dept").value;
+      const subName = document.getElementById("new-subdept-name").value.trim();
+      const typesRaw = document.getElementById("new-subdept-types").value.trim();
+      const sizesRaw = document.getElementById("new-subdept-sizes").value.trim();
+      if (!parentDept || !subName) return notifyAdmin("اختر القسم الرئيسي واكتب اسم الفرعي.", "error");
+
+      const types = typesRaw ? typesRaw.split(",").map((x) => x.trim()).filter(Boolean) : [];
+      const sizes = sizesRaw ? sizesRaw.split(",").map((x) => x.trim()).filter(Boolean) : [];
+      const imgData = await readFileAsDataURL(document.getElementById("new-subdept-img"));
+
+      await set(ref(db, `subDepartments/${sKey(parentDept)}/${sKey(subName)}`), {
+        name: subName,
+        image: imgData,
+        types,
+        sizes
+      });
+
+      document.getElementById("new-subdept-name").value = "";
+      document.getElementById("new-subdept-types").value = "";
+      document.getElementById("new-subdept-sizes").value = "";
+      document.getElementById("new-subdept-img").value = "";
+      notifyAdmin(`تم إضافة القسم الفرعي (${subName}).`, "success");
+    };
+
+    window.populateProdSubDepts = function () {
+      const dept = document.getElementById("prod-dept-select").value;
+      const sel = document.getElementById("prod-subdept-select");
+      if (!sel) return;
+      const mapA = dbState.subDepartments?.[dept] || {};
+      const mapB = dbState.subDepartments?.[sKey(dept)] || {};
+      const merged = Object.assign({}, mapB, mapA);
+      const subs = Object.values(merged).filter((x) => x && x.name);
+      sel.innerHTML = `<option value="">-- بدون قسم فرعي --</option>` +
+        subs.map((s) => `<option value="${esc(s.name)}">${esc(s.name)}</option>`).join("");
+    };
+
+    window.addProductItem = async function () {
+      const dept = document.getElementById("prod-dept-select").value;
+      const subDept = document.getElementById("prod-subdept-select").value;
+      const title = document.getElementById("prod-title-input").value.trim();
+      const price = Number(document.getElementById("prod-price-input").value);
+      const typesRaw = document.getElementById("prod-types-input").value.trim();
+      const sizesRaw = document.getElementById("prod-sizes-input").value.trim();
+      const isOffer = document.getElementById("prod-is-offer").checked;
+
+      if (!dept || !title || Number.isNaN(price)) {
+        return notifyAdmin("أكمل بيانات القسم واسم الصنف والسعر.", "error");
+      }
+      const imgData = await readFileAsDataURL(document.getElementById("prod-img-input"));
+      const availableTypes = typesRaw ? typesRaw.split(",").map((x) => x.trim()).filter(Boolean) : [];
+      const availableSizes = sizesRaw ? sizesRaw.split(",").map((x) => x.trim()).filter(Boolean) : [];
+
+      await push(ref(db, `products/${sKey(dept)}`), {
+        title,
+        price,
+        subDept,
+        image: imgData,
+        availableTypes,
+        availableSizes,
+        isOffer,
+        createdAt: Date.now()
+      });
+
+      document.getElementById("prod-title-input").value = "";
+      document.getElementById("prod-price-input").value = "";
+      document.getElementById("prod-types-input").value = "";
+      document.getElementById("prod-sizes-input").value = "";
+      document.getElementById("prod-img-input").value = "";
+      document.getElementById("prod-is-offer").checked = false;
+      notifyAdmin(`تمت إضافة (${title}) بنجاح.`, "success");
+    };
+
+    window.deleteProductItem = async function (deptKey, prodId) {
+      await remove(ref(db, `products/${deptKey}/${prodId}`));
+      notifyAdmin("تم حذف الصنف.", "success");
+    };
+
+    window.createChallenge = async function () {
+      const title = document.getElementById("chal-title").value.trim();
+      const reward = Number(document.getElementById("chal-reward").value);
+      const buyerPhone = document.getElementById("chal-buyer-phone").value.trim();
+      const details = document.getElementById("chal-details").value.trim();
+      if (!title || Number.isNaN(reward)) return notifyAdmin("أدخل عنوان التحدي والمكافأة.", "error");
+
+      const imgData = await readFileAsDataURL(document.getElementById("chal-img"));
+      await push(ref(db, "challenges"), {
+        title,
+        reward,
+        buyerPhone,
+        details,
+        image: imgData,
+        completed: false,
+        status: "متاح",
+        createdAt: Date.now()
+      });
+
+      document.getElementById("chal-title").value = "";
+      document.getElementById("chal-reward").value = "";
+      document.getElementById("chal-buyer-phone").value = "";
+      document.getElementById("chal-details").value = "";
+      document.getElementById("chal-img").value = "";
+      notifyAdmin("تم نشر التحدي للمتسابقين.", "success");
+    };
+
+    window.deleteChallenge = async function (chalId) {
+      await remove(ref(db, `challenges/${chalId}`));
+      notifyAdmin("تم حذف التحدي.", "success");
+    };
+
+    window.addCashPhone = async function () {
+      const phone = document.getElementById("new-cash-phone").value.trim();
+      if (!isEgyptMobile(phone)) return notifyAdmin("أدخل رقم موبايل مصري صحيح (11 رقماً).", "error");
+      const current = Array.isArray(dbState.cashPhones) ? dbState.cashPhones : [];
+      if (current.length >= 5) return notifyAdmin("الحد الأقصى 5 أرقام كاش.", "error");
+      if (!current.includes(phone)) {
+        await set(ref(db, "cashPhones"), [...current, phone]);
+      }
+      document.getElementById("new-cash-phone").value = "";
+      notifyAdmin("تم إضافة رقم الكاش.", "success");
+    };
+
+    window.removeCashPhone = async function (idx) {
+      const current = Array.isArray(dbState.cashPhones) ? [...dbState.cashPhones] : [];
+      current.splice(idx, 1);
+      await set(ref(db, "cashPhones"), current);
+      notifyAdmin("تم حذف رقم الكاش.", "success");
+    };
+
+    window.sendGiftOrMessage = async function () {
+      const targetName = document.getElementById("gift-target-name").value.trim();
+      const title = document.getElementById("gift-title").value.trim();
+      const details = document.getElementById("gift-details").value.trim();
+      if (!title) return notifyAdmin("اكتب عنوان الهدية أو الرسالة.", "error");
+
+      const imgData = await readFileAsDataURL(document.getElementById("gift-img"));
       const now = Date.now();
-      await update(ref(db, `challenges/${chalId}`), {
-        acceptedById: currentUser.id,
-        acceptedByName: currentUser.name,
-        acceptedByPhone: currentUser.phone || "",
-        acceptedAt: now,
-        status: "قيد التنفيذ"
-      });
-
-      await push(ref(db, "orders"), {
-        buyerId: chal.buyerId || "",
-        buyerName: chal.buyerName || chal.title,
-        buyerPhone: chal.buyerPhone || "",
-        challengeId: chalId,
-        challengeTitle: chal.title,
-        items: chal.items || [],
-        totalAmount: Number(chal.reward) || 0,
-        assignedChallengerId: currentUser.id,
-        assignedChallengerName: currentUser.name,
-        assignedChallengerPhone: currentUser.phone || "",
-        acceptedAt: now,
-        deliveryStartAt: now,
-        status: "قيد التنفيذ",
-        createdAt: now
-      });
-
-      window.showChallengerSubPage("activeTasks");
-    };
-
-    window.transferTaskToAnotherRunner = async function (orderId) {
-      const nextName = prompt("اكتب اسم المتسابق الآخر لتحويل الأوردر إليه:");
-      if (!nextName || !nextName.trim()) return;
-      const targetEntry = Object.entries(dbState.users || {}).find(
-        ([, u]) => u.role === "challenger" && String(u.name || "").trim().toLowerCase() === nextName.trim().toLowerCase()
-      );
-      if (!targetEntry) return notifyUser("لم يتم العثور على متسابق بهذا الاسم.", "error");
-      const [tid, tu] = targetEntry;
-      await update(ref(db, `orders/${orderId}`), {
-        assignedChallengerId: tid,
-        assignedChallengerName: tu.name,
-        assignedChallengerPhone: tu.phone || ""
-      });
-      notifyUser(`تم تحويل الأوردر إلى المتسابق (${tu.name}).`, "success");
-    };
-
-    window.handleRunnerProofFile = function (inputEl, orderId) {
-      const file = inputEl.files && inputEl.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function (ev) {
-        challengerProofImgs[orderId] = ev.target.result;
-        renderCurrentView();
+      const payload = {
+        targetName,
+        title,
+        details,
+        image: imgData,
+        createdAt: now,
+        dateTimeText: new Date(now).toLocaleString("ar-EG")
       };
-      reader.readAsDataURL(file);
-    };
 
-    window.confirmTaskFinishedByRunner = async function (orderId) {
-      const ord = dbState.orders?.[orderId];
-      if (!ord) return;
-      const proof = challengerProofImgs[orderId] || ord.deliveryImage || "";
-      const now = Date.now();
-      await update(ref(db, `orders/${orderId}`), {
-        stage: "completed",
-        orderCompleted: true,
-        deliveryStatus: "completed",
-        status: "تم التوصيل والاستلام",
-        deliveryImage: proof,
-        completedAt: now,
-        completedAtFormatted: new Date(now).toLocaleString("ar-EG")
-      });
-
-      if (currentUser?.id) {
-        await set(ref(db, `challengerHistory/${sKey(currentUser.id)}/${orderId}`), {
-          orderId,
-          challengeId: ord.challengeId || "",
-          challengeTitle: ord.challengeTitle || ord.buyerName || "مهمة",
-          assignedChallengerId: currentUser.id,
-          assignedChallengerName: currentUser.name,
-          assignedChallengerPhone: currentUser.phone || "",
-          totalAmount: Number(ord.totalAmount) || 0,
-          status: "تم التوصيل والاستلام",
-          deliveryImage: proof,
-          completedAt: now,
-          dateTimeText: new Date(now).toLocaleString("ar-EG")
-        });
-      }
-      if (ord.challengeId) {
-        await update(ref(db, `challenges/${ord.challengeId}`), {
-          completed: true,
-          status: "مكتملة",
-          completedAt: now
-        });
-      }
-      delete challengerProofImgs[orderId];
-      notifyUser("تم إنهاء المهمة عند التوصيل والاستلام.", "success");
-    };
-
-    function renderCurrentView() {
-      if (!currentUser) return;
-      const liveUser = dbState.users?.[currentUser.id] ? { id: currentUser.id, ...dbState.users[currentUser.id] } : currentUser;
-      currentUser = liveUser;
-
-      if (liveUser.status === "rejected") {
-        notifyUser("تم رفض طلبك", "error");
-        return;
-      }
-
-      if (liveUser.role === "client" && liveUser.status === "approved") {
-        const el = document.getElementById("screen-client-orders");
-        if (el && el.style.display === "none") {
-          openClientOrdersScreen();
-          return;
+      await push(ref(db, "gifts"), payload);
+      if (targetName) {
+        const uEntry = Object.entries(dbState.users || {}).find(
+          ([, u]) => String(u.name || "").trim().toLowerCase() === targetName.toLowerCase()
+        );
+        if (uEntry) {
+          await push(ref(db, `userMessages/${sKey(uEntry[0])}`), {
+            text: title,
+            caption: details,
+            image: imgData,
+            createdAt: now,
+            dateTimeText: new Date(now).toLocaleString("ar-EG")
+          });
         }
-        const pts = Number(liveUser.points) || 0;
-        const ptsValue = Number((pts * POINT_VALUE_EGP).toFixed(2));
-        document.getElementById("client-stats").innerHTML = `
-          <div class="stat-box"><div class="v">${Number(liveUser.wallet) || 0} جنيه</div><div class="l">الرصيد</div></div>
-          <div class="stat-box"><div class="v">${pts}</div><div class="l">النقاط (point)</div></div>
-          <div class="stat-box"><div class="v">${ptsValue} جنيه</div><div class="l">قيمة النقاط</div></div>
-          <div class="stat-box"><div class="v">${cart.length}</div><div class="l">المحدد في العربة</div></div>
-        `;
+      }
 
-        const depts = getAllDepartments();
-        document.getElementById("main-departments-grid").innerHTML = depts.map((d) => {
-          const meta = dbState.departmentsMeta?.[d] || dbState.departmentsMeta?.[sKey(d)] || {};
-          return `
-            <div class="box" style="cursor:pointer;" onclick="openDepartmentView('${esc(d)}')">
-              ${meta.image ? `<img src="${meta.image}" class="card-img" alt="${esc(d)}" />` : ""}
-              <div style="font-weight:bold; font-size:16px; margin-top:6px;">${esc(d)}</div>
+      document.getElementById("gift-target-name").value = "";
+      document.getElementById("gift-title").value = "";
+      document.getElementById("gift-details").value = "";
+      document.getElementById("gift-img").value = "";
+      notifyAdmin("تم إرسال الهدية / الرسالة بنجاح.", "success");
+    };
+
+    function renderAdminView() {
+      const usersArr = Object.entries(dbState.users || {});
+      const ordersArr = Object.entries(dbState.orders || {});
+      const pendingClients = Object.entries(dbState.clientRegRequests || {}).filter(([, r]) => r.status === "pending");
+      const pendingChals = Object.entries(dbState.challengerRegRequests || {}).filter(([, r]) => r.status === "pending");
+      const activeOrders = ordersArr.filter(([, o]) => !isDoneOrder(o));
+      const doneOrders = ordersArr.filter(([, o]) => isDoneOrder(o));
+
+      document.getElementById("admin-stats").innerHTML = `
+        <div class="stat-box"><div class="v">${usersArr.length}</div><div class="l">إجمالي المستخدمين</div></div>
+        <div class="stat-box"><div class="v">${pendingClients.length + pendingChals.length}</div><div class="l">طلبات تسجيل معلقة</div></div>
+        <div class="stat-box"><div class="v">${activeOrders.length}</div><div class="l">طلبات نشطة</div></div>
+        <div class="stat-box"><div class="v">${doneOrders.length}</div><div class="l">طلبات مكتملة</div></div>
+      `;
+
+      document.getElementById("list-client-reqs").innerHTML = pendingClients.length
+        ? pendingClients.map(([id, r]) => `
+          <div class="box">
+            <strong>${esc(r.name)}</strong> • ${esc(r.phone)}<br/>
+            <span style="font-size:12px; color:#64748b;">${esc(r.dateText || "")}</span>
+            <div style="display:flex; gap:8px; margin-top:8px;">
+              <button type="button" class="btn-success" onclick="handleRegDecision('client', '${esc(id)}', 'approved')">قبول</button>
+              <button type="button" class="btn-danger" onclick="handleRegDecision('client', '${esc(id)}', 'rejected')">رفض</button>
+            </div>
+          </div>
+        `).join("")
+        : `<div class="box">لا توجد طلبات عملاء معلقة.</div>`;
+
+      document.getElementById("list-challenger-reqs").innerHTML = pendingChals.length
+        ? pendingChals.map(([id, r]) => `
+          <div class="box">
+            <strong>${esc(r.name)}</strong> • ${esc(r.phone)}<br/>
+            <span style="font-size:12px; color:#64748b;">${esc(r.dateText || "")}</span>
+            <div style="display:flex; gap:8px; margin-top:8px;">
+              <button type="button" class="btn-success" onclick="handleRegDecision('challenger', '${esc(id)}', 'approved')">قبول</button>
+              <button type="button" class="btn-danger" onclick="handleRegDecision('challenger', '${esc(id)}', 'rejected')">رفض</button>
+            </div>
+          </div>
+        `).join("")
+        : `<div class="box">لا توجد طلبات متسابقين معلقة.</div>`;
+
+      const q = (document.getElementById("user-search-input")?.value || "").trim().toLowerCase();
+      const filteredUsers = usersArr.filter(([, u]) =>
+        !q || String(u.name || "").toLowerCase().includes(q) || String(u.phone || "").includes(q)
+      );
+      document.getElementById("list-users").innerHTML = filteredUsers.length
+        ? filteredUsers.map(([uid, u]) => `
+          <div class="box">
+            <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+              <div>
+                <strong>${esc(u.name)}</strong> (${u.role === "challenger" ? "متسابق" : "عميل"}) • ${esc(u.phone)}
+                ${Array.isArray(u.linkedPhones) && u.linkedPhones.length > 1 ? `<span style="font-size:12px;"> | أرقام مرتبطة: ${esc(u.linkedPhones.join(", "))}</span>` : ""}
+              </div>
+              <span class="${u.status === "approved" ? "badge-ok" : u.status === "rejected" ? "badge-ban" : "badge-wait"}">
+                ${esc(u.status || "pending")}
+              </span>
+            </div>
+            <div class="grid-3" style="margin-top:10px; align-items:end;">
+              <div>
+                <label>الرصيد (جنيه)</label>
+                <input type="number" id="wallet-${esc(uid)}" value="${Number(u.wallet) || 0}" />
+              </div>
+              <div>
+                <label>النقاط (point)</label>
+                <input type="number" id="points-${esc(uid)}" value="${Number(u.points) || 0}" />
+              </div>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button type="button" class="btn-blue" onclick="updateUserBalance('${esc(uid)}')">حفظ الرصيد</button>
+                <button type="button" class="btn-success" onclick="toggleUserStatus('${esc(uid)}', 'approved')">تفعيل</button>
+                <button type="button" class="btn-danger" onclick="banUserDirect('${esc(uid)}')">حظر</button>
+              </div>
+            </div>
+          </div>
+        `).join("")
+        : `<div class="box">لا يوجد مستخدمون مطابقون.</div>`;
+
+      const bannedArr = Object.entries(dbState.banned || {});
+      document.getElementById("list-banned").innerHTML = bannedArr.length
+        ? bannedArr.map(([bid, b]) => `
+          <div class="box" style="display:flex; justify-content:space-between; align-items:center;">
+            <span><strong>${esc(b.name || "-")}</strong> • ${esc(b.phone || "-")}</span>
+            <button type="button" class="btn-soft" onclick="removeBanEntry('${esc(bid)}')">رفع الحظر</button>
+          </div>
+        `).join("")
+        : `<div class="box">لا توجد حسابات محظورة.</div>`;
+
+      document.getElementById("list-active-orders").innerHTML = activeOrders.length
+        ? activeOrders.map(([oid, o]) => `
+          <div class="box">
+            <strong>طلب #${esc(oid.slice(-6))}</strong> • العميل: <strong>${esc(o.buyerName || "")}</strong> (${esc(o.buyerPhone || "")})<br/>
+            <span>المحوّل منه: <strong>${esc(o.payerPhone || "-")}</strong> ➔ رقم الكاش المستلم: <strong>${esc(o.cashReceiverPhone || "-")}</strong></span><br/>
+            <span>الإجمالي: <strong>${Number(o.totalAmount) || 0} جنيه</strong> • الحالة: <strong>${esc(o.status || "")}</strong></span>
+            ${o.assignedChallengerName ? `<br/><span>المتسابق المنفذ: <strong>${esc(o.assignedChallengerName)}</strong></span>` : ""}
+            <div style="margin-top:6px; font-size:13px;">
+              <strong>الأصناف:</strong> ${(o.items || []).map((i) => `${esc(i.title)} ${i.itemType ? `[${esc(i.itemType)}]` : ""} ${i.itemSize ? `(${esc(i.itemSize)})` : ""}`).join(" ، ") || esc(o.challengeTitle || "-")}
+            </div>
+            ${o.receiptImage ? `<div><span style="font-size:12px;">صورة إيصال التحويل:</span><br/><img src="${o.receiptImage}" class="thumb-sm" /></div>` : ""}
+            ${o.deliveryImage ? `<div><span style="font-size:12px;">صورة إثبات التوصيل:</span><br/><img src="${o.deliveryImage}" class="thumb-sm" /></div>` : ""}
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
+              ${!o.paymentConfirmed ? `<button type="button" class="btn-amber" onclick="confirmOrderPayment('${esc(oid)}')">تأكيد استلام الكاش</button>` : ""}
+              <button type="button" class="btn-success" onclick="adminCompleteOrder('${esc(oid)}')">إنهاء الطلب (تم التوصيل والاستلام)</button>
+            </div>
+          </div>
+        `).join("")
+        : `<div class="box">لا توجد طلبات نشطة حالياً.</div>`;
+
+      document.getElementById("list-done-orders").innerHTML = doneOrders.length
+        ? doneOrders.slice(0, 25).map(([oid, o]) => `
+          <div class="box">
+            <strong>طلب #${esc(oid.slice(-6))}</strong> • ${esc(o.buyerName || "")} • <strong>${Number(o.totalAmount) || 0} جنيه</strong> • ${esc(o.completedAtFormatted || "")}
+          </div>
+        `).join("")
+        : `<div class="box">لا توجد طلبات مكتملة بعد.</div>`;
+
+      const depts = getAllDepartments();
+      const deptOpts = depts.map((d) => `<option value="${esc(d)}">${esc(d)}</option>`).join("");
+      const subParentSel = document.getElementById("sub-parent-dept");
+      const prodDeptSel = document.getElementById("prod-dept-select");
+      if (subParentSel && subParentSel.options.length !== depts.length) subParentSel.innerHTML = deptOpts;
+      if (prodDeptSel && prodDeptSel.options.length !== depts.length) {
+        prodDeptSel.innerHTML = deptOpts;
+        window.populateProdSubDepts();
+      }
+
+      let catHtml = "";
+      for (const [dKey, itemsMap] of Object.entries(dbState.products || {})) {
+        for (const [pid, it] of Object.entries(itemsMap || {})) {
+          catHtml += `
+            <div class="box" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+              <div>
+                <strong>${esc(it.title)}</strong> (${esc(dKey)}${it.subDept ? " / " + esc(it.subDept) : ""}) • <strong>${Number(it.price) || 0} جنيه</strong>
+                ${it.isOffer ? `<span class="chip">عرض خاص</span>` : ""}
+              </div>
+              <button type="button" class="btn-danger" onclick="deleteProductItem('${esc(dKey)}', '${esc(pid)}')">حذف</button>
             </div>
           `;
-        }).join("");
-
-        renderDepartmentDetails();
-
-        const myOrders = Object.entries(dbState.orders || {}).filter(([, o]) => o.buyerId === liveUser.id);
-        const activeMine = myOrders.filter(([, o]) => !isDoneOrder(o));
-        document.getElementById("client-active-orders-list").innerHTML = activeMine.length
-          ? activeMine.map(([id, o]) => {
-              const payOk = o.paymentStatus === "confirmed" || o.paymentConfirmed === true;
-              const statusTxt = payOk ? "جارى تنفيذ طلبك" : (o.status || "قيد المراجعة");
-              return `
-                <div class="box">
-                  <strong>طلب #${esc(id.slice(-6))}</strong> • <strong>${esc(statusTxt)}</strong><br/>
-                  <span style="font-size:13px;">الإجمالي: <strong>${Number(o.totalAmount) || 0} جنيه</strong></span>
-                  <div style="margin-top:8px;">
-                    <button type="button" class="btn-success" onclick="finishActiveOrderOnReceipt('${esc(id)}')">تم التوصيل والاستلام (إنهاء)</button>
-                  </div>
-                </div>
-              `;
-            }).join("")
-          : `<div class="box">لا توجد طلبات نشطة.</div>`;
-
-        const histMap = Object.assign(
-          {},
-          dbState.userOrderHistory?.[sKey(liveUser.id)] || {},
-          Object.fromEntries(myOrders.filter(([, o]) => isDoneOrder(o)))
-        );
-        const histArr = Object.values(histMap);
-        document.getElementById("client-history-list").innerHTML = histArr.length
-          ? histArr.map((h) => `
-            <div class="box done-box">
-              <strong>طلب #${esc(String(h.orderId || "").slice(-6))}</strong> • <strong>${esc(h.status || "تم التوصيل والاستلام")}</strong><br/>
-              <span style="font-size:13px;">الإجمالي: <strong>${Number(h.totalAmount) || 0} جنيه</strong>${h.dateTimeText ? ` • ${esc(h.dateTimeText)}` : ""}</span>
-            </div>
-          `).join("")
-          : `<div class="box">لا توجد طلبات منتهية بعد.</div>`;
-
-        const msgs = Object.values(dbState.userMessages?.[sKey(liveUser.id)] || {});
-        const gifts = Object.values(dbState.gifts || {}).filter((g) => !g.targetName || g.targetName === liveUser.name);
-        const inboxAll = [
-          ...gifts.map((g) => ({ title: `🎁 ${g.title}`, body: g.details, img: g.image || "", t: g.createdAt || 0 })),
-          ...msgs.map((m) => ({ title: m.text || m.caption || "رسالة", body: m.dateTimeText || "", img: m.image || "", t: m.createdAt || 0 }))
-        ].sort((a, b) => b.t - a.t);
-        document.getElementById("client-inbox-list").innerHTML = inboxAll.length
-          ? inboxAll.map((x) => `
-            <div class="box">
-              <strong>${esc(x.title)}</strong>
-              ${x.body ? `<div style="font-size:13px;">${esc(x.body)}</div>` : ""}
-              ${x.img ? `<img src="${x.img}" class="thumb-sm" alt="مرفق" />` : ""}
-            </div>
-          `).join("")
-          : `<div class="box">لا توجد هدايا أو رسائل.</div>`;
-      }
-
-      if (liveUser.role === "challenger" && liveUser.status === "approved") {
-        const el = document.getElementById("screen-challenger-tasks");
-        if (el && el.style.display === "none") {
-          openChallengerTasksScreen();
-          return;
         }
-        const pts = Number(liveUser.points) || 0;
-        const cStat = dbState.challengersStats?.[sKey(liveUser.id)] || {};
-        document.getElementById("challenger-stats").innerHTML = `
-          <div class="stat-box"><div class="v">${Number(liveUser.wallet) || 0} جنيه</div><div class="l">الرصيد</div></div>
-          <div class="stat-box"><div class="v">${pts}</div><div class="l">النقاط (point)</div></div>
-          <div class="stat-box"><div class="v">${Number(cStat.completedCount) || 0}</div><div class="l">المهام المنجزة</div></div>
-          <div class="stat-box"><div class="v">${Number(cStat.totalEarned) || 0} جنيه</div><div class="l">إجمالي المكافآت</div></div>
-        `;
-
-        const avail = Object.entries(dbState.challenges || {}).filter(([, c]) => !c.completed && !c.acceptedById);
-        document.getElementById("challenger-available-list").innerHTML = avail.length
-          ? avail.map(([id, c]) => `
-            <div class="box" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-              <div>
-                ${c.image ? `<img src="${c.image}" class="thumb-sm" alt="${esc(c.title)}" /><br/>` : ""}
-                <strong>${esc(c.title)}</strong> • <strong>${Number(c.reward) || 0} جنيه</strong><br/>
-                <span style="font-size:13px;">${esc(c.details)}</span>
-              </div>
-              <button type="button" class="btn-success" onclick="acceptChallengeTask('${esc(id)}')">قبول</button>
-            </div>
-          `).join("")
-          : `<div class="box">لا توجد تحديات متاحة حالياً.</div>`;
-
-        const activeTasks = Object.entries(dbState.orders || {}).filter(
-          ([, o]) => o.assignedChallengerId === liveUser.id && !isDoneOrder(o)
-        );
-        document.getElementById("challenger-active-list").innerHTML = activeTasks.length
-          ? activeTasks.map(([id, o]) => {
-              const accTime = o.acceptedAt ? new Date(o.acceptedAt).toLocaleString("ar-EG") : "";
-              const proof = challengerProofImgs[id] || "";
-              return `
-                <div class="box">
-                  <strong>المتسابق:</strong> ${esc(o.assignedChallengerName || liveUser.name)} •
-                  <strong>رقم التلفون:</strong> ${esc(o.assignedChallengerPhone || liveUser.phone || "")}<br/>
-                  <strong>وقت تأكيد قبول المهمة:</strong> ${esc(accTime)}<br/>
-                  <strong>رقم تلفون العميل:</strong> ${esc(o.buyerPhone || "غير متوفر")}<br/>
-                  <strong>المشتريات:</strong> ${(o.items || []).map((i) => `${esc(i.title)} (${Number(i.price) || 0} جنيه)`).join(" ، ") || esc(o.challengeTitle || "")}
-                  <input type="file" id="runner-cam-${esc(id)}" accept="image/*" capture="environment" style="display:none;" onchange="handleRunnerProofFile(this, '${esc(id)}')" />
-                  <input type="file" id="runner-gal-${esc(id)}" accept="image/*" style="display:none;" onchange="handleRunnerProofFile(this, '${esc(id)}')" />
-                  <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
-                    <button type="button" class="btn-dark" onclick="document.getElementById('runner-cam-${esc(id)}').click()">📷 كاميرا</button>
-                    <button type="button" class="btn-amber" onclick="document.getElementById('runner-gal-${esc(id)}').click()">🖼️ استوديو</button>
-                    <button type="button" class="btn-blue" onclick="transferTaskToAnotherRunner('${esc(id)}')">تحويل لمتسابق آخر</button>
-                    <button type="button" class="btn-success" onclick="confirmTaskFinishedByRunner('${esc(id)}')">تم التوصيل والاستلام (إنهاء)</button>
-                  </div>
-                  ${proof ? `<img src="${proof}" class="thumb-sm" alt="صورة وصول الطلب" />` : ""}
-                </div>
-              `;
-            }).join("")
-          : `<div class="box">لا توجد مهام نشطة حالياً.</div>`;
-
-        const doneMap = Object.assign(
-          {},
-          dbState.challengerHistory?.[sKey(liveUser.id)] || {},
-          Object.fromEntries(
-            Object.entries(dbState.orders || {}).filter(([, o]) => o.assignedChallengerId === liveUser.id && isDoneOrder(o))
-          )
-        );
-        const doneArr = Object.values(doneMap);
-        document.getElementById("challenger-completed-list").innerHTML = doneArr.length
-          ? doneArr.map((item) => `
-            <div class="box done-box">
-              <strong>${esc(item.challengeTitle || "مهمة")}</strong> • <strong>${Number(item.totalAmount) || 0} جنيه</strong>
-              ${item.dateTimeText ? `<div style="font-size:12px;">${esc(item.dateTimeText)}</div>` : ""}
-              ${item.deliveryImage ? `<img src="${item.deliveryImage}" class="thumb-sm" alt="صورة التوصيل" />` : ""}
-            </div>
-          `).join("")
-          : `<div class="box">لا توجد مهام مكتملة بعد.</div>`;
-
-        const gifts = Object.values(dbState.gifts || {}).filter((g) => !g.targetName || g.targetName === liveUser.name);
-        const msgs = Object.values(dbState.userMessages?.[sKey(liveUser.id)] || {});
-        const cInbox = [
-          ...gifts.map((g) => ({ title: `🎁 ${g.title}`, body: g.details, img: g.image || "", t: g.createdAt || 0 })),
-          ...msgs.map((m) => ({ title: m.text || m.caption || "رسالة", body: m.dateTimeText || "", img: m.image || "", t: m.createdAt || 0 }))
-        ].sort((a, b) => b.t - a.t);
-        document.getElementById("challenger-inbox-list").innerHTML = cInbox.length
-          ? cInbox.map((x) => `
-            <div class="box">
-              <strong>${esc(x.title)}</strong>
-              ${x.body ? `<div style="font-size:13px;">${esc(x.body)}</div>` : ""}
-              ${x.img ? `<img src="${x.img}" class="thumb-sm" alt="مرفق" />` : ""}
-            </div>
-          `).join("")
-          : `<div class="box">لا توجد هدايا أو رسائل.</div>`;
       }
+      document.getElementById("catalog-list").innerHTML = catHtml || `<div class="box">لا توجد منتجات مضافة بعد.</div>`;
+
+      const chalsArr = Object.entries(dbState.challenges || {});
+      document.getElementById("list-challenges").innerHTML = chalsArr.length
+        ? chalsArr.map(([cid, c]) => `
+          <div class="box" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <div>
+              <strong>${esc(c.title)}</strong> • المكافأة: <strong>${Number(c.reward) || 0} جنيه</strong> • الحالة: <strong>${esc(c.status || "متاح")}</strong>
+              ${c.acceptedByName ? ` (المنفذ: ${esc(c.acceptedByName)})` : ""}
+              <div style="font-size:12px;">${esc(c.details || "")}</div>
+            </div>
+            <button type="button" class="btn-danger" onclick="deleteChallenge('${esc(cid)}')">حذف</button>
+          </div>
+        `).join("")
+        : `<div class="box">لا توجد تحديات مسجلة.</div>`;
+
+      const phones = Array.isArray(dbState.cashPhones) ? dbState.cashPhones : [];
+      document.getElementById("list-cash-phones").innerHTML = phones.length
+        ? phones.map((p, idx) => `
+          <div class="box" style="display:flex; justify-content:space-between; align-items:center;">
+            <strong>${esc(p)}</strong>
+            <button type="button" class="btn-danger" onclick="removeCashPhone(${idx})">حذف</button>
+          </div>
+        `).join("")
+        : `<div class="box">لا توجد أرقام كاش مضافة.</div>`;
+
+      const refsArr = Object.entries(dbState.referrals || {});
+      document.getElementById("list-referrals").innerHTML = refsArr.length
+        ? refsArr.map(([invKey, rData]) => {
+            const invUser = dbState.users?.[invKey];
+            const sum = rData?.summary || {};
+            return `
+              <div class="box">
+                <strong>الداعي: ${esc(invUser?.name || invKey)}</strong> •
+                عدد المدعوين: <strong>${Number(sum.invitedCount) || 0}</strong> •
+                النشطين: <strong>${Number(sum.activeConversions) || 0}</strong> •
+                إجمالي التعاملات: <strong>${Number(sum.totalVolume) || 0} جنيه</strong>
+              </div>
+            `;
+          }).join("")
+        : `<div class="box">لا توجد بيانات إحالات بعد.</div>`;
     }
 
     onValue(ref(db, "users"), (s) => { dbState.users = s.val() || {}; scheduleRender(); });
@@ -1673,16 +1038,9 @@
     onValue(ref(db, "products"), (s) => { dbState.products = s.val() || {}; scheduleRender(); });
     onValue(ref(db, "cashPhones"), (s) => { dbState.cashPhones = s.val() || []; scheduleRender(); });
     onValue(ref(db, "orders"), (s) => { dbState.orders = s.val() || {}; scheduleRender(); });
-    onValue(ref(db, "userOrderHistory"), (s) => { dbState.userOrderHistory = s.val() || {}; scheduleRender(); });
-    onValue(ref(db, "challengerHistory"), (s) => { dbState.challengerHistory = s.val() || {}; scheduleRender(); });
-    onValue(ref(db, "challengersStats"), (s) => { dbState.challengersStats = s.val() || {}; scheduleRender(); });
-    onValue(ref(db, "clientActivity"), (s) => { dbState.clientActivity = s.val() || {}; scheduleRender(); });
     onValue(ref(db, "challenges"), (s) => { dbState.challenges = s.val() || {}; scheduleRender(); });
     onValue(ref(db, "gifts"), (s) => { dbState.gifts = s.val() || {}; scheduleRender(); });
-    onValue(ref(db, "userMessages"), (s) => { dbState.userMessages = s.val() || {}; scheduleRender(); });
     onValue(ref(db, "referrals"), (s) => { dbState.referrals = s.val() || {}; scheduleRender(); });
-
-    startSplash30Seconds();
   </script>
 </body>
 </html>
