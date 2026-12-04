@@ -298,6 +298,8 @@
           <button type="button" class="btn-primary" onclick="addProductItem()">حفظ المنتج / العرض</button>
         </div>
 
+        <div id="admin-departments-list"></div>
+
         <div id="admin-products-preview"></div>
       </div>
 
@@ -840,6 +842,98 @@
       notifyAdmin("تم الإرسال بنجاح.", "success");
     };
 
+    window.updateDepartmentImage = async function (level, deptName, subDeptName = "") {
+      if (!requireOnline()) return;
+
+      const picker = document.createElement("input");
+      picker.type = "file";
+      picker.accept = "image/*";
+
+      picker.onchange = async () => {
+        const file = picker.files?.[0];
+        if (!file) return;
+
+        const image = await readFileAsBase64(file);
+        if (!image) {
+          return notifyAdmin("تعذر قراءة الصورة المختارة.", "error");
+        }
+
+        if (level === "main") {
+          const currentMeta = state.departmentsMeta?.[sKey(deptName)] || state.departmentsMeta?.[deptName] || {};
+          await set(ref(db, `departmentsMeta/${sKey(deptName)}`), {
+            ...currentMeta,
+            name: deptName,
+            image
+          });
+          notifyAdmin(`تم تحديث صورة القسم الرئيسي "${deptName}" بنجاح.`, "success");
+        } else if (level === "sub" && subDeptName) {
+          const subMap = Object.assign(
+            {},
+            state.subDepartments?.[sKey(deptName)] || {},
+            state.subDepartments?.[deptName] || {}
+          );
+          const curSub = subMap[sKey(subDeptName)] || Object.values(subMap).find((x) => x?.name === subDeptName) || {};
+          await set(ref(db, `subDepartments/${sKey(deptName)}/${sKey(subDeptName)}`), {
+            ...curSub,
+            name: subDeptName,
+            image
+          });
+          notifyAdmin(`تم تحديث صورة القسم الفرعي "${subDeptName}" بنجاح.`, "success");
+        }
+      };
+
+      picker.click();
+    };
+
+    function renderAdminDepartments() {
+      const container = document.getElementById("admin-departments-list");
+      if (!container) return;
+
+      const mainCards = getAllDepts().map((dept) => {
+        const meta = state.departmentsMeta?.[sKey(dept)] || state.departmentsMeta?.[dept] || {};
+        const subMap = Object.assign(
+          {},
+          state.subDepartments?.[sKey(dept)] || {},
+          state.subDepartments?.[dept] || {}
+        );
+        const subs = Object.values(subMap).filter((s) => s && s.name);
+
+        const subsHtml = subs.length
+          ? `<div style="margin-top:10px; padding-top:10px; border-top:1px dashed #cbd5e1;">
+              <div style="font-size:12px; font-weight:bold; color:#3b0764; margin-bottom:6px;">الأقسام الفرعية:</div>
+              ${subs
+                .map(
+                  (s) => `
+                  <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; background:#f8fafc; padding:8px 10px; border-radius:10px; margin-bottom:6px;">
+                    <div style="display:flex; align-items:center; gap:8px;">
+                      ${s.image ? `<img src="${s.image}" class="thumb-sm" style="max-width:64px; max-height:48px; margin-top:0;" alt="${esc(s.name)}" />` : `<span class="badge">بدون صورة</span>`}
+                      <strong>${esc(s.name)}</strong>
+                    </div>
+                    <button type="button" class="btn-soft" onclick="updateDepartmentImage('sub', '${esc(dept)}', '${esc(s.name)}')">تغيير صورة الفرعي</button>
+                  </div>
+                `
+                )
+                .join("")}
+            </div>`
+          : "";
+
+        return `
+          <div class="box">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+              <div>
+                <strong>${esc(dept)}</strong> <span class="badge">قسم رئيسي</span>
+                ${meta.image ? `<br/><img src="${meta.image}" class="thumb-sm" alt="${esc(dept)}" />` : `<div style="font-size:12px; color:#64748b; margin-top:4px;">لا توجد صورة مضافة حالياً</div>`}
+              </div>
+              <button type="button" class="btn-blue" onclick="updateDepartmentImage('main', '${esc(dept)}')">تغيير صورة القسم</button>
+            </div>
+            ${subsHtml}
+          </div>
+        `;
+      });
+
+      container.innerHTML = `<h4>إدارة صور الأقسام الرئيسية والفرعية</h4><div class="grid-2">${mainCards.join("")}</div>`;
+    }
+
     function renderAdmin() {
       const ordersArr = Object.entries(state.orders || {});
       const completedCount = ordersArr.filter(([, o]) => isCompletedOrderAdmin(o)).length;
@@ -942,6 +1036,7 @@
         : `<div class="box">لا يوجد مستخدمون مسجلون.</div>`;
 
       populateDeptSelects();
+      renderAdminDepartments();
       const prodCards = [];
       for (const d of getAllDepts()) {
         const pMap = Object.assign({}, state.products?.[sKey(d)] || {}, state.products?.[d] || {});
