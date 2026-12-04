@@ -123,6 +123,16 @@
     }
     .notice.error { background: #fef2f2; color: #991b1b; border-color: #fca5a5; }
     .notice.success { background: #ecfdf5; color: #065f46; border-color: #6ee7b7; }
+    .net-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: bold;
+      margin-right: 6px;
+    }
+    .net-online { background: #dcfce7; color: #166534; }
+    .net-offline { background: #fee2e2; color: #991b1b; }
 
     .choice-grid {
       display: grid;
@@ -222,7 +232,7 @@
     }
     .form-group { margin-bottom: 12px; }
     label { display: block; font-size: 14px; font-weight: bold; margin-bottom: 6px; color: #1e1b4b; }
-    input, select {
+    input, select, textarea {
       width: 100%;
       padding: 11px;
       border: 1.5px solid #cbd5e1;
@@ -232,6 +242,7 @@
       background: #fff;
       color: #0f172a;
     }
+    textarea { min-height: 82px; resize: vertical; }
     .cart-fab {
       position: fixed;
       bottom: 18px;
@@ -307,6 +318,7 @@
     <div class="top-header">
       <div>
         <strong style="font-size:19px; color:#fde047;">انجز • ENGZ</strong>
+        <span id="net-status-badge" class="net-badge net-online">متصل بالإنترنت</span>
         <div id="header-sub" style="font-size:12px; opacity:0.95;"></div>
       </div>
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
@@ -425,6 +437,16 @@
             <h3 style="margin:0; color:#3b0764;" id="active-dept-title"></h3>
             <button type="button" class="btn-dark" onclick="closeSelectedDept()">⬅ عودة لكل الأقسام</button>
           </div>
+
+          <div class="box" style="border-color:#c084fc; background:linear-gradient(145deg,#ffffff,#faf5ff);">
+            <label for="dept-custom-request-input" id="dept-custom-request-label">اكتب طلبك في هذا القسم</label>
+            <textarea id="dept-custom-request-input" placeholder="اكتب تفاصيل طلبك أو ملاحظاتك هنا..."></textarea>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
+              <button type="button" class="btn-primary" onclick="addCustomRequestToCart()">إضافة الطلب إلى العربة</button>
+              <button type="button" class="btn-success" onclick="sendCustomRequestDirectly()">إرسال الطلب مباشرة</button>
+            </div>
+          </div>
+
           <h4>الأقسام الفرعية</h4>
           <div id="sub-departments-grid" class="grid-3" style="margin-bottom:16px;"></div>
           <h4>الأنواع والمنتجات والعروض (اضغط «تحديد» أو «إلغاء التحديد» أو اضغط 3 ثوانٍ على الصورة)</h4>
@@ -610,6 +632,32 @@
       referrals: {}
     };
 
+    function updateNetworkStatusUI() {
+      const online = navigator.onLine;
+      const badge = document.getElementById("net-status-badge");
+      if (badge) {
+        badge.textContent = online ? "متصل بالإنترنت" : "غير متصل بالإنترنت";
+        badge.className = "net-badge " + (online ? "net-online" : "net-offline");
+      }
+      if (!online) {
+        notifyUser("التطبيق يتطلب اتصالاً بالإنترنت؛ يرجى التحقق من الشبكة.", "error");
+      }
+    }
+
+    function requireOnline() {
+      if (!navigator.onLine) {
+        notifyUser("لا يوجد اتصال بالإنترنت حالياً. يرجى الاتصال بالإنترنت لإتمام العملية.", "error");
+        return false;
+      }
+      return true;
+    }
+
+    window.addEventListener("online", () => {
+      updateNetworkStatusUI();
+      notifyUser("تم استعادة الاتصال بالإنترنت.", "success");
+    });
+    window.addEventListener("offline", updateNetworkStatusUI);
+
     function sKey(v) {
       return String(v || "").trim().replace(/[.#$[\]/]/g, "_") || "item";
     }
@@ -678,6 +726,7 @@
     }
 
     function startSplash30Seconds() {
+      updateNetworkStatusUI();
       const totalSeconds = 30;
       const totalMs = totalSeconds * 1000;
       const startedAt = Date.now();
@@ -833,6 +882,7 @@
     }
 
     window.submitRegistrationRequest = async function () {
+      if (!requireOnline()) return;
       const name = document.getElementById("reg-name").value.trim();
       const phone = document.getElementById("reg-phone").value.trim();
 
@@ -878,6 +928,7 @@
     };
 
     window.submitSubscriberLogin = async function () {
+      if (!requireOnline()) return;
       const name = document.getElementById("sub-name").value.trim();
       const phone1 = document.getElementById("sub-phone1").value.trim();
       const phone2 = document.getElementById("sub-phone2").value.trim();
@@ -1001,6 +1052,9 @@
       document.getElementById("all-departments-section").style.display = "none";
       document.getElementById("selected-dept-panel").style.display = "block";
       document.getElementById("active-dept-title").textContent = `قسم: ${deptName}`;
+      document.getElementById("dept-custom-request-label").textContent = `اكتب طلبك في قسم (${deptName})`;
+      const inp = document.getElementById("dept-custom-request-input");
+      if (inp) inp.value = "";
       renderDepartmentDetails();
       document.getElementById("selected-dept-panel").scrollIntoView({ behavior: "smooth", block: "start" });
     };
@@ -1015,6 +1069,66 @@
     window.selectSubDepartment = function (subName) {
       activeSubDeptName = subName || "";
       renderDepartmentDetails();
+    };
+
+    window.addCustomRequestToCart = function () {
+      if (!activeDeptName) return;
+      const inp = document.getElementById("dept-custom-request-input");
+      const text = (inp ? inp.value : "").trim();
+      if (!text) return notifyUser("اكتب طلبك أولاً في خانة هذا القسم.", "error");
+
+      const customId = `custom_${Date.now()}`;
+      cart.push({
+        id: customId,
+        dept: activeDeptName,
+        subDept: activeSubDeptName || "",
+        title: `طلب خاص (${activeDeptName}): ${text}`,
+        customRequestText: text,
+        isCustomRequest: true,
+        price: 0,
+        image: "",
+        isOffer: false
+      });
+      if (inp) inp.value = "";
+      saveCart();
+      notifyUser(`تمت إضافة طلبك في قسم (${activeDeptName}) إلى عربة التسوق.`, "success");
+    };
+
+    window.sendCustomRequestDirectly = async function () {
+      if (!requireOnline()) return;
+      if (!activeDeptName) return;
+      const inp = document.getElementById("dept-custom-request-input");
+      const text = (inp ? inp.value : "").trim();
+      if (!text) return notifyUser("اكتب طلبك أولاً في خانة هذا القسم.", "error");
+
+      const now = Date.now();
+      const dateText = new Date(now).toLocaleString("ar-EG");
+      const payload = {
+        buyerId: currentUser?.id || "",
+        buyerName: currentUser?.name || "عميل",
+        buyerPhone: currentUser?.phone || "",
+        dept: activeDeptName,
+        subDept: activeSubDeptName || "",
+        customRequestText: text,
+        items: [{
+          id: `custom_${now}`,
+          dept: activeDeptName,
+          subDept: activeSubDeptName || "",
+          title: `طلب خاص (${activeDeptName}): ${text}`,
+          customRequestText: text,
+          isCustomRequest: true,
+          price: 0
+        }],
+        totalAmount: 0,
+        status: "طلب مخصص جديد",
+        createdAt: now,
+        dateTimeText: dateText
+      };
+
+      await push(ref(db, "orders"), payload);
+      await push(ref(db, `customDepartmentRequests/${sKey(activeDeptName)}`), payload);
+      if (inp) inp.value = "";
+      notifyUser(`تم إرسال طلبك في قسم (${activeDeptName}) بنجاح.`, "success");
     };
 
     function isItemSelectedInCart(dept, itemId) {
@@ -1101,7 +1215,7 @@
               </div>
             `;
           }).join("")
-        : `<div class="box">لا توجد أصناف أو عروض في هذا القسم حالياً.</div>`;
+        : `<div class="box">لا توجد أصناف أو عروض في هذا القسم حالياً؛ يمكنك كتابة طلبك في الخانة بالأعلى.</div>`;
     }
 
     window.openCartView = function () {
@@ -1128,7 +1242,7 @@
     };
 
     window.openCheckoutConfirmPage = function () {
-      if (!cart.length) return notifyUser("اختر أصنافاً أولاً.", "error");
+      if (!cart.length) return notifyUser("اختر أصنافاً أو اكتب طلباً أولاً.", "error");
       const total = cart.reduce((s, x) => s + (Number(x.price) || 0), 0);
       document.getElementById("checkout-total-amount").textContent = String(total);
       document.getElementById("checkout-items-visual").innerHTML = cart.map((x) => `
@@ -1194,6 +1308,7 @@
     }
 
     window.confirmSamePhoneYes = async function () {
+      if (!requireOnline()) return;
       if (!cart.length) return notifyUser("السلة فارغة.", "error");
       const receiverPhone = document.getElementById("payment-receiver-select").value;
       if (!receiverPhone) return notifyUser("اختر رقم الكاش المحدد من الأدمن.", "error");
@@ -1253,6 +1368,7 @@
     };
 
     window.submitOtherPhoneReceipt = async function () {
+      if (!requireOnline()) return;
       if (!cart.length) return notifyUser("السلة فارغة.", "error");
       const payerPhone = document.getElementById("other-payer-phone").value.trim();
       const receiverPhone = document.getElementById("payment-receiver-select").value;
@@ -1285,6 +1401,7 @@
     };
 
     window.finishActiveOrderOnReceipt = async function (orderId) {
+      if (!requireOnline()) return;
       const ord = dbState.orders?.[orderId];
       if (!ord) return;
       const now = Date.now();
@@ -1322,6 +1439,7 @@
     };
 
     window.acceptChallengeTask = async function (chalId) {
+      if (!requireOnline()) return;
       if (!currentUser?.id) return;
       const chal = dbState.challenges?.[chalId];
       if (!chal || chal.completed || chal.acceptedById) return;
@@ -1363,6 +1481,7 @@
     };
 
     window.transferTaskToAnotherRunner = async function (orderId) {
+      if (!requireOnline()) return;
       const nextName = prompt("اكتب اسم المتسابق الآخر لتحويل الأوردر إليه:");
       if (!nextName || !nextName.trim()) return;
       const targetEntry = Object.entries(dbState.users || {}).find(
@@ -1390,6 +1509,7 @@
     };
 
     window.confirmTaskFinishedByRunner = async function (orderId) {
+      if (!requireOnline()) return;
       const ord = dbState.orders?.[orderId];
       if (!ord) return;
       const proof = challengerProofImgs[orderId] || ord.deliveryImage || "";
@@ -1460,6 +1580,7 @@
           document.getElementById("all-departments-section").style.display = "none";
           document.getElementById("selected-dept-panel").style.display = "block";
           document.getElementById("active-dept-title").textContent = `قسم: ${activeDeptName}`;
+          document.getElementById("dept-custom-request-label").textContent = `اكتب طلبك في قسم (${activeDeptName})`;
         } else {
           document.getElementById("all-departments-section").style.display = "block";
           document.getElementById("selected-dept-panel").style.display = "none";
