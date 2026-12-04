@@ -179,7 +179,7 @@
     <div class="top-header">
       <div>
         <strong style="font-size:19px; color:#fde047;">لوحة تحكم الأدمن • انجز ENGZ</strong>
-        <div style="font-size:12px; opacity:0.95;">إدارة شاملة للعملاء، المتسابقين، الأقسام، المنتجات، الكاش، والتحديات</div>
+        <div style="font-size:12px; opacity:0.95;">صفحة مستقلة لإدارة العملاء، المتسابقين، الأقسام، المنتجات، الكاش، والتحديات</div>
       </div>
       <div>
         <button type="button" class="btn-dark" onclick="adminLogout()">تسجيل خروج</button>
@@ -526,6 +526,7 @@
 
     window.adminLogout = function () {
       sessionStorage.removeItem("engz_admin_auth");
+      document.getElementById("admin-pass-input").value = "";
       document.getElementById("admin-main-wrap").style.display = "none";
       document.getElementById("admin-login-wrap").style.display = "block";
     };
