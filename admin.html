@@ -842,8 +842,16 @@
       notifyAdmin("تم الإرسال بنجاح.", "success");
     };
 
-    window.updateDepartmentImage = async function (level, deptName, subDeptName = "") {
+    window.updateDepartmentImage = async function (btnEl) {
       if (!requireOnline()) return;
+
+      const level = btnEl?.dataset?.level || "main";
+      const deptName = btnEl?.dataset?.dept || "";
+      const subDeptName = btnEl?.dataset?.subdept || "";
+
+      if (!deptName) {
+        return notifyAdmin("اسم القسم غير معروف.", "error");
+      }
 
       const picker = document.createElement("input");
       picker.type = "file";
@@ -853,32 +861,37 @@
         const file = picker.files?.[0];
         if (!file) return;
 
-        const image = await readFileAsBase64(file);
-        if (!image) {
-          return notifyAdmin("تعذر قراءة الصورة المختارة.", "error");
-        }
+        try {
+          const image = await readFileAsBase64(file);
+          if (!image) {
+            return notifyAdmin("تعذر قراءة الصورة المختارة.", "error");
+          }
 
-        if (level === "main") {
-          const currentMeta = state.departmentsMeta?.[sKey(deptName)] || state.departmentsMeta?.[deptName] || {};
-          await set(ref(db, `departmentsMeta/${sKey(deptName)}`), {
-            ...currentMeta,
-            name: deptName,
-            image
-          });
-          notifyAdmin(`تم تحديث صورة القسم الرئيسي "${deptName}" بنجاح.`, "success");
-        } else if (level === "sub" && subDeptName) {
-          const subMap = Object.assign(
-            {},
-            state.subDepartments?.[sKey(deptName)] || {},
-            state.subDepartments?.[deptName] || {}
-          );
-          const curSub = subMap[sKey(subDeptName)] || Object.values(subMap).find((x) => x?.name === subDeptName) || {};
-          await set(ref(db, `subDepartments/${sKey(deptName)}/${sKey(subDeptName)}`), {
-            ...curSub,
-            name: subDeptName,
-            image
-          });
-          notifyAdmin(`تم تحديث صورة القسم الفرعي "${subDeptName}" بنجاح.`, "success");
+          if (level === "main") {
+            const currentMeta = state.departmentsMeta?.[sKey(deptName)] || state.departmentsMeta?.[deptName] || {};
+            await set(ref(db, `departmentsMeta/${sKey(deptName)}`), {
+              ...currentMeta,
+              name: deptName,
+              image
+            });
+            notifyAdmin(`تم تحديث صورة القسم الرئيسي "${deptName}" بنجاح.`, "success");
+          } else if (level === "sub" && subDeptName) {
+            const subMap = Object.assign(
+              {},
+              state.subDepartments?.[sKey(deptName)] || {},
+              state.subDepartments?.[deptName] || {}
+            );
+            const curSub = subMap[sKey(subDeptName)] || Object.values(subMap).find((x) => x?.name === subDeptName) || {};
+            await set(ref(db, `subDepartments/${sKey(deptName)}/${sKey(subDeptName)}`), {
+              ...curSub,
+              name: subDeptName,
+              image
+            });
+            notifyAdmin(`تم تحديث صورة القسم الفرعي "${subDeptName}" بنجاح.`, "success");
+          }
+        } catch (err) {
+          console.error("Department image update error:", err);
+          notifyAdmin(`فشل حفظ الصورة: ${err?.message || "تحقق من اتصال الإنترنت وصلاحيات قاعدة البيانات"}`, "error");
         }
       };
 
@@ -909,7 +922,7 @@
                       ${s.image ? `<img src="${s.image}" class="thumb-sm" style="max-width:64px; max-height:48px; margin-top:0;" alt="${esc(s.name)}" />` : `<span class="badge">بدون صورة</span>`}
                       <strong>${esc(s.name)}</strong>
                     </div>
-                    <button type="button" class="btn-soft" onclick="updateDepartmentImage('sub', '${esc(dept)}', '${esc(s.name)}')">تغيير صورة الفرعي</button>
+                    <button type="button" class="btn-soft" data-level="sub" data-dept="${esc(dept)}" data-subdept="${esc(s.name)}" onclick="updateDepartmentImage(this)">تغيير صورة الفرعي</button>
                   </div>
                 `
                 )
@@ -924,7 +937,7 @@
                 <strong>${esc(dept)}</strong> <span class="badge">قسم رئيسي</span>
                 ${meta.image ? `<br/><img src="${meta.image}" class="thumb-sm" alt="${esc(dept)}" />` : `<div style="font-size:12px; color:#64748b; margin-top:4px;">لا توجد صورة مضافة حالياً</div>`}
               </div>
-              <button type="button" class="btn-blue" onclick="updateDepartmentImage('main', '${esc(dept)}')">تغيير صورة القسم</button>
+              <button type="button" class="btn-blue" data-level="main" data-dept="${esc(dept)}" onclick="updateDepartmentImage(this)">تغيير صورة القسم</button>
             </div>
             ${subsHtml}
           </div>
