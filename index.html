@@ -421,7 +421,7 @@
         <button type="button" class="btn-blue" onclick="closeSelectedDept(); showClientSubPage('departments')">الأقسام</button>
         <button type="button" class="btn-amber" onclick="openCartView()">عربة التسوق (<span id="cart-inline-count">0</span>)</button>
         <button type="button" class="btn-primary" onclick="showClientSubPage('activeOrders')">الطلبات النشطة</button>
-        <button type="button" class="btn-success" onclick="showClientSubPage('history')">سجل الطلبات</button>
+        <button type="button" class="btn-success" onclick="showClientSubPage('previousOrders')">طلبات انجز السابقه</button>
         <button type="button" class="btn-dark" onclick="showClientSubPage('inbox')">الهدايا والرسائل</button>
         <button type="button" class="btn-soft" onclick="copyInviteLink()">نسخ رابط الدعوة الخاص بي</button>
       </div>
@@ -520,9 +520,10 @@
         <div id="client-active-orders-list"></div>
       </div>
 
-      <div id="client-sub-history" style="display:none;">
-        <h3 style="margin-top:0; color:#3b0764;">سجل الطلبات</h3>
-        <div id="client-history-list"></div>
+      <!-- صفحة مستقلة باسم طلبات انجز السابقه -->
+      <div id="client-sub-previousOrders" style="display:none;">
+        <h3 style="margin-top:0; color:#3b0764;">طلبات انجز السابقه</h3>
+        <div id="client-previous-orders-list"></div>
       </div>
 
       <div id="client-sub-inbox" style="display:none;">
@@ -537,7 +538,7 @@
       <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
         <button type="button" class="btn-amber" onclick="showChallengerSubPage('challenges')">صفحة التحديات</button>
         <button type="button" class="btn-blue" onclick="showChallengerSubPage('activeTasks')">المهام النشطة</button>
-        <button type="button" class="btn-success" onclick="showChallengerSubPage('completedTasks')">المهام التي أنهيتها بنجاح</button>
+        <button type="button" class="btn-success" onclick="showChallengerSubPage('completedTasks')">طلبات انجز السابقه</button>
         <button type="button" class="btn-dark" onclick="showChallengerSubPage('inbox')">الهدايا والرسائل</button>
         <button type="button" class="btn-soft" onclick="copyInviteLink()">نسخ رابط الدعوة الخاص بي</button>
       </div>
@@ -553,7 +554,7 @@
       </div>
 
       <div id="chal-sub-completedTasks" style="display:none;">
-        <h3 style="margin-top:0; color:#3b0764;">المهام التي أنهيتها بنجاح</h3>
+        <h3 style="margin-top:0; color:#3b0764;">طلبات انجز السابقه</h3>
         <div id="challenger-completed-list"></div>
       </div>
 
@@ -999,7 +1000,7 @@
     }
 
     window.showClientSubPage = function (sub) {
-      ["departments", "cart", "checkout-confirm", "payment", "activeOrders", "history", "inbox"].forEach((k) => {
+      ["departments", "cart", "checkout-confirm", "payment", "activeOrders", "previousOrders", "inbox"].forEach((k) => {
         const el = document.getElementById(`client-sub-${k}`);
         if (el) el.style.display = k === sub ? "block" : "none";
       });
@@ -1435,7 +1436,7 @@
       if (ord.assignedChallengerId) {
         await set(ref(db, `challengerHistory/${sKey(ord.assignedChallengerId)}/${orderId}`), rec);
       }
-      notifyUser("تم إنهاء الطلب عند التوصيل والاستلام ونقله إلى السجل.", "success");
+      notifyUser("تم إنهاء الطلب ونقله إلى صفحة طلبات انجز السابقه.", "success");
     };
 
     window.acceptChallengeTask = async function (chalId) {
@@ -1547,7 +1548,7 @@
         });
       }
       delete challengerProofImgs[orderId];
-      notifyUser("تم إنهاء المهمة عند التوصيل والاستلام.", "success");
+      notifyUser("تم إنهاء المهمة ونقلها إلى طلبات انجز السابقه.", "success");
     };
 
     function renderCurrentView() {
@@ -1621,15 +1622,21 @@
           dbState.userOrderHistory?.[sKey(liveUser.id)] || {},
           Object.fromEntries(myOrders.filter(([, o]) => isDoneOrder(o)))
         );
-        const histArr = Object.values(histMap);
-        document.getElementById("client-history-list").innerHTML = histArr.length
-          ? histArr.map((h) => `
-            <div class="box done-box">
-              <strong>طلب #${esc(String(h.orderId || "").slice(-6))}</strong> • <strong>${esc(h.status || "تم التوصيل والاستلام")}</strong><br/>
-              <span style="font-size:13px;">الإجمالي: <strong>${Number(h.totalAmount) || 0} جنيه</strong>${h.dateTimeText ? ` • ${esc(h.dateTimeText)}` : ""}</span>
-            </div>
-          `).join("")
-          : `<div class="box">لا توجد طلبات منتهية بعد.</div>`;
+        const histArr = Object.values(histMap).sort((a, b) => (b.completedAt || b.createdAt || 0) - (a.completedAt || a.createdAt || 0));
+        document.getElementById("client-previous-orders-list").innerHTML = histArr.length
+          ? histArr.map((h) => {
+              const itemsText = Array.isArray(h.items) && h.items.length
+                ? h.items.map((i) => `${esc(i.title)} (${Number(i.price) || 0} جنيه)`).join(" ، ")
+                : "";
+              return `
+                <div class="box done-box">
+                  <strong>طلب #${esc(String(h.orderId || "").slice(-6))}</strong> • <strong>${esc(h.status || "مكتمل")}</strong><br/>
+                  ${itemsText ? `<div style="font-size:13px; margin:4px 0;">${itemsText}</div>` : ""}
+                  <span style="font-size:13px;">الإجمالي: <strong>${Number(h.totalAmount) || 0} جنيه</strong>${h.dateTimeText ? ` • ${esc(h.dateTimeText)}` : ""}</span>
+                </div>
+              `;
+            }).join("")
+          : `<div class="box">لا توجد طلبات سابقة في انجز حتى الآن.</div>`;
 
         const msgs = Object.values(dbState.userMessages?.[sKey(liveUser.id)] || {});
         const gifts = Object.values(dbState.gifts || {}).filter((g) => !g.targetName || g.targetName === liveUser.name);
@@ -1721,7 +1728,7 @@
               ${item.deliveryImage ? `<img src="${item.deliveryImage}" class="thumb-sm" alt="صورة التوصيل" />` : ""}
             </div>
           `).join("")
-          : `<div class="box">لا توجد مهام مكتملة بعد.</div>`;
+          : `<div class="box">لا توجد طلبات سابقة في انجز حتى الآن.</div>`;
 
         const gifts = Object.values(dbState.gifts || {}).filter((g) => !g.targetName || g.targetName === liveUser.name);
         const msgs = Object.values(dbState.userMessages?.[sKey(liveUser.id)] || {});
